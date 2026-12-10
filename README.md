@@ -22,7 +22,7 @@ npm run preview
 2. In your GitHub repo, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
 3. The included `.github/workflows/deploy.yml` workflow will automatically build and publish `dist/` on every push to `main`.
 4. Once your domain transfer completes:
-   - Create `public/CNAME` containing your domain (e.g. `oytunugurel.com`).
+   - `public/CNAME` is already configured for `ugurel.net`.
    - Point your DNS A records to GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` CNAME to `<username>.github.io`.
    - Enable **Enforce HTTPS** in GitHub Pages settings.
 

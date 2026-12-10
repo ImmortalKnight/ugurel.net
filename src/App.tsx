@@ -258,20 +258,23 @@ export default function App() {
 
         {/* 02 / SELECTED WORK (Spacious 2-Column Grid) */}
         <section id="projects" className="relative overflow-hidden border-t border-[#171D2A] bg-[#080A0F] py-24 sm:py-32">
-          {/* Dimmed industrial robotic laser-welding backdrop anchored at top; fades cleanly into #080A0F */}
+          {/* Full-frame dimmed industrial robotic laser-welding backdrop; fades smoothly on sides and bottom */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[580px] overflow-hidden select-none"
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 select-none"
+            style={{
+              maskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
+            }}
             aria-hidden="true"
           >
             <img
               src="./images/projects-bg.jpg"
               alt=""
-              className={`h-full w-full object-cover object-[58%_42%] saturate-[0.85] contrast-110 transition-opacity duration-700 ${
-                showAllProjects ? 'opacity-[0.15]' : 'opacity-[0.22]'
+              className={`block h-auto w-full saturate-[0.85] contrast-110 transition-opacity duration-700 ${
+                showAllProjects ? 'opacity-[0.14]' : 'opacity-[0.20]'
               }`}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#080A0F]/80 via-[#080A0F]/45 to-[#080A0F]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/92 via-[#080A0F]/45 to-[#080A0F]/65" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/85 via-transparent to-[#080A0F]/70" />
           </div>
 
           <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10">

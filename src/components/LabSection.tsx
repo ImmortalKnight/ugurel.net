@@ -30,21 +30,23 @@ export const LabSection: React.FC = () => {
 
   return (
     <section id="lab" className="relative overflow-hidden border-t border-[#171D2A] bg-[#0A0D13] py-24 sm:py-32">
-      {/* Heavily dimmed personal backdrop anchored to top of Lab; fades smoothly to transparent as section extends/expands */}
+      {/* Full-frame dimmed personal backdrop anchored to top of Lab; fades smoothly only at the bottom */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] overflow-hidden select-none"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 select-none"
+        style={{
+          maskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
+        }}
         aria-hidden="true"
       >
         <img
           src="./images/lab-bg.jpg"
           alt=""
-          className={`h-full w-full object-cover object-[50%_22%] grayscale-[40%] contrast-110 transition-opacity duration-700 ${
-            showAllLab ? 'opacity-[0.09]' : 'opacity-[0.14]'
+          className={`block h-auto w-full grayscale-[35%] contrast-110 transition-opacity duration-700 ${
+            showAllLab ? 'opacity-[0.10]' : 'opacity-[0.15]'
           }`}
         />
-        {/* Top, side, and bottom multi-stop dissolve into #0A0D13 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0D13]/75 via-[#0A0D13]/45 to-[#0A0D13]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0D13]/90 via-[#0A0D13]/45 to-[#0A0D13]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0D13]/85 via-transparent to-[#0A0D13]/75" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10">
