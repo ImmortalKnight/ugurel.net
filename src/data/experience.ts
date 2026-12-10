@@ -113,6 +113,7 @@ export const TECHNICAL_STACK = {
     { name: 'Robot OLP', note: 'Offline Prog.' },
     { name: 'MS Visual Studio', note: 'Dev' },
     { name: 'Adobe Creative Suite', note: 'Visuals' },
+    { name: 'Local LLMs / Agents', note: 'Workflows' },
   ],
   coreCompetencies: [
     'Cross-Discipline Engineering Leadership',

@@ -6,19 +6,27 @@ import { LabSchematic } from './Schematics';
 const LAB_CATEGORIES: LabCategory[] = [
   'All',
   'Fabrication',
-  'Automation & Code',
+  'AI & Automation',
   'Networking & Homelab',
   'Electronics',
 ];
 
 export const LabSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<LabCategory>('All');
+  const [showAllLab, setShowAllLab] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const filtered =
+  const categoryItems =
     activeCategory === 'All'
       ? LAB_PROJECTS
       : LAB_PROJECTS.filter((item) => item.category === activeCategory);
+
+  const visibleItems =
+    activeCategory === 'All' && !showAllLab
+      ? categoryItems.filter((item) => item.featured)
+      : categoryItems;
+
+  const hasHiddenItems = LAB_PROJECTS.some((item) => !item.featured);
 
   return (
     <section id="lab" className="border-t border-[#171D2A] bg-[#0A0D13] py-24 sm:py-32">
@@ -32,9 +40,9 @@ export const LabSection: React.FC = () => {
             Personal Lab
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400">
-            Things I tinker with outside of work—3D printing, machining, home automation,
-            MikroTik networking, and small Python scripts. I’ll be adding build notes and photos
-            here over time.
+            Things I tinker with outside of work—3D printing, machining, local AI models and
+            agentic tooling, home automation, MikroTik networking, and small Python scripts. I’ll
+            be adding build notes and photos here over time.
           </p>
         </div>
 
@@ -58,7 +66,7 @@ export const LabSection: React.FC = () => {
 
         {/* Airy 2-Column Grid */}
         <div className="mt-14 grid gap-8 md:grid-cols-2">
-          {filtered.map((item) => {
+          {visibleItems.map((item) => {
             const isExpanded = expandedId === item.id;
             return (
               <article
@@ -136,6 +144,29 @@ export const LabSection: React.FC = () => {
             );
           })}
         </div>
+
+        {/* Show more / Show less toggle matching Selected Work */}
+        {activeCategory === 'All' && hasHiddenItems && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllLab((v) => !v)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#242E42] bg-[#0D1119] px-6 py-2.5 font-mono text-xs text-slate-300 transition hover:border-slate-400 hover:text-white"
+            >
+              {showAllLab ? (
+                <>
+                  Show less
+                  <ChevronUp className="h-3.5 w-3.5" />
+                </>
+              ) : (
+                <>
+                  Show more
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

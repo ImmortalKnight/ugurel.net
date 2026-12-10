@@ -179,7 +179,8 @@ export const CVModal: React.FC<CVModalProps> = ({ open, onClose }) => {
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
                 <strong className="text-slate-900">Workshop / Hobbies:</strong> 3D Printing, Machining,
-                Python Scripting, Home Automation, Hobby Electronics, Linux/Docker &amp; MikroTik Networking.
+                Local LLMs &amp; Agentic Workflows (Ollama / Open WebUI), Python Scripting, Home Automation,
+                Hobby Electronics, Linux/Docker &amp; MikroTik Networking.
               </p>
             </div>
 

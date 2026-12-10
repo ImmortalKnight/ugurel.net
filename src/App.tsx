@@ -358,12 +358,12 @@ export default function App() {
                 >
                   {showAllProjects ? (
                     <>
-                      Show featured 6 projects
+                      Show less
                       <ChevronUp className="h-3.5 w-3.5" />
                     </>
                   ) : (
                     <>
-                      Show all {FLAGSHIP_PROJECTS.length} projects (+{hiddenCount} more)
+                      Show more
                       <ChevronDown className="h-3.5 w-3.5" />
                     </>
                   )}
@@ -460,7 +460,7 @@ export default function App() {
                   <h3 className="font-mono text-xs uppercase tracking-widest text-slate-500">
                     CAD, Simulation &amp; Software
                   </h3>
-                  <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+                  <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
                     {TECHNICAL_STACK.engineering.map((tool) => (
                       <div key={tool.name} className="border-t border-[#1B2230] pt-3">
                         <div className="text-sm font-medium text-white">{tool.name}</div>

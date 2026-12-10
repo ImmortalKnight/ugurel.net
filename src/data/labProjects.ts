@@ -8,13 +8,24 @@
 export type LabCategory =
   | 'All'
   | 'Fabrication'
-  | 'Automation & Code'
+  | 'AI & Automation'
   | 'Networking & Homelab'
   | 'Electronics';
+
+export type LabSchematicKind =
+  | 'fdm'
+  | 'local-ai'
+  | 'home-auto'
+  | 'mikrotik'
+  | 'python'
+  | 'homelab'
+  | 'electronics'
+  | 'machining';
 
 export interface LabProject {
   id: string;
   tag: string;
+  featured: boolean;
   title: string;
   category: Exclude<LabCategory, 'All'>;
   summary: string;
@@ -24,56 +35,115 @@ export interface LabProject {
   image?: string;
   /** Optional GitHub repo or writeup link */
   link?: string;
-  schematicKind: 'fdm' | 'homelab' | 'home-auto' | 'electronics';
+  schematicKind: LabSchematicKind;
 }
 
 export const LAB_PROJECTS: LabProject[] = [
+  // --- FEATURED 4 (shown by default in "All") ---
   {
     id: 'cad-3d-printing',
     tag: '01',
-    title: '3D Printing & Custom Mechanical Parts',
+    featured: true,
+    title: 'Functional 3D Printing',
     category: 'Fabrication',
     summary:
-      'Modeling and printing functional brackets, jigs, enclosures, and replacement parts straight from SolidWorks.',
+      'Modeling and printing mechanical brackets, alignment jigs, enclosures, and replacement parts straight from SolidWorks.',
     details:
-      'Mostly practical parts rather than trinkets—tuning print orientation, clearances, and heat-set inserts for workshop tools, PC hardware, and cycling gear.',
-    stack: ['SolidWorks', 'FDM 3D Printing', 'Machining'],
+      'Mostly practical parts rather than trinkets—tuning print orientation, clearances, and heat-set inserts for workshop fixtures, PC hardware, and cycling gear.',
+    stack: ['SolidWorks', 'FDM 3D Printing', 'CAD Tolerances'],
     schematicKind: 'fdm',
   },
   {
-    id: 'home-automation-python',
+    id: 'local-home-ai',
     tag: '02',
-    title: 'Home Automation & Small Python Scripts',
-    category: 'Automation & Code',
+    featured: true,
+    title: 'Local Home AI Stack',
+    category: 'AI & Automation',
     summary:
-      'Local home automation setups and small Python utilities written to automate annoying manual tasks.',
+      'Self-hosted Ollama server running recent open models, multimodal image/video experiments, local TTS/STT voice pipelines, and agentic tools.',
     details:
-      'Keeping things local and predictable—combining sensors, simple state logic, and lightweight Python scripts without relying on fragile cloud services.',
-    stack: ['Python', 'Home Automation', 'Scripting'],
+      'Testing local models (such as Qwen-family models and multimodal vision/audio pipelines) wired into Open WebUI, OpenCode, and agentic coding workflows on local hardware.',
+    stack: ['Ollama', 'Open WebUI', 'OpenCode', 'Multimodal · TTS/STT'],
+    schematicKind: 'local-ai',
+  },
+  {
+    id: 'home-automation',
+    tag: '03',
+    featured: true,
+    title: 'Home Automation',
+    category: 'AI & Automation',
+    summary:
+      'Local-first smart home routines, sensors, and control logic built to run reliably without cloud lock-in.',
+    details:
+      'Applying simple deterministic state logic and sensor triggers at home so lights, climate, and monitoring stay fast and predictable offline.',
+    stack: ['Home Automation', 'Local Sensors', 'State Logic'],
     schematicKind: 'home-auto',
   },
   {
-    id: 'mikrotik-homelab',
-    tag: '03',
-    title: 'MikroTik Networking & Self-Hosted Homelab',
+    id: 'mikrotik-networking',
+    tag: '04',
+    featured: true,
+    title: 'MikroTik Networking',
     category: 'Networking & Homelab',
     summary:
-      'Home network running on MikroTik RouterOS alongside Linux/Docker services and custom-built PC hardware.',
+      'Segmented home network architecture running on MikroTik RouterOS with VLANs, firewall rules, and remote VPN access.',
     details:
-      'VLAN segmentation, firewall rules, VPN access, self-hosted tools in Docker, and tinkering with PC builds and cooling.',
-    stack: ['MikroTik RouterOS', 'Linux', 'Docker', 'PC Hardware'],
+      'Hands-on routing, VLAN isolation for IoT and lab gear, WireGuard tunnels, and network troubleshooting without relying on consumer black-box routers.',
+    stack: ['MikroTik RouterOS', 'VLANs', 'WireGuard VPN'],
+    schematicKind: 'mikrotik',
+  },
+
+  // --- ADDITIONAL 4 (revealed via "Show more" or category filters) ---
+  {
+    id: 'python-scripting',
+    tag: '05',
+    featured: false,
+    title: 'Python Utility Scripts',
+    category: 'AI & Automation',
+    summary:
+      'Small Python tools and automation scripts written to cut out repetitive file, data, and workflow chores.',
+    details:
+      'Quick single-purpose utilities for parsing data, automating local tasks, and gluing APIs or local services together.',
+    stack: ['Python', 'CLI Tools', 'Automation'],
+    schematicKind: 'python',
+  },
+  {
+    id: 'self-hosted-homelab',
+    tag: '06',
+    featured: false,
+    title: 'Self-Hosted Homelab',
+    category: 'Networking & Homelab',
+    summary:
+      'Linux hosts, Docker containers, and custom-built PC hardware running local services and experiments.',
+    details:
+      'Containerized services, storage/backups, hardware builds, cooling tweaks, and keeping local infrastructure tidy and reproducible.',
+    stack: ['Linux', 'Docker', 'PC Hardware'],
     schematicKind: 'homelab',
   },
   {
-    id: 'hobby-electronics-machining',
-    tag: '04',
-    title: 'Hobby Electronics & Benchtop Machining',
+    id: 'hobby-electronics',
+    tag: '07',
+    featured: false,
+    title: 'Hobby Electronics',
     category: 'Electronics',
     summary:
-      'Wiring up small microcontroller/sensor experiments and making simple metal parts on manual machines.',
+      'Wiring up small microcontroller, sensor, and actuator prototypes on the bench.',
     details:
-      'Hands-on bench work—soldering, diagnosing boards, testing actuators, and turning/milling small brackets when plastic is not enough.',
-    stack: ['Hobby Electronics', 'Machining', 'Prototyping'],
+      'Soldering, reading schematics, debugging boards, and testing low-voltage control rigs for small personal projects.',
+    stack: ['Microcontrollers', 'Sensors', 'Bench Diagnostics'],
     schematicKind: 'electronics',
+  },
+  {
+    id: 'manual-machining',
+    tag: '08',
+    featured: false,
+    title: 'Benchtop Machining',
+    category: 'Fabrication',
+    summary:
+      'Turning and milling simple metal brackets, spacers, and fixtures when 3D-printed plastic is not enough.',
+    details:
+      'Staying hands-on with manual machining tolerances, cutting feeds, and real metal stock keeps DFM judgment grounded.',
+    stack: ['Machining', 'Fixtures', 'Metalwork'],
+    schematicKind: 'machining',
   },
 ];
