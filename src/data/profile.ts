@@ -2,7 +2,7 @@ export const PROFILE = {
   name: 'Oytun Uğurel',
   brandMark: 'OYTUN UĞUREL',
   brandSub: 'MECHANICAL & ROBOTICS',
-  roleTitle: 'Mechanical Engineer · CTO & VP of Engineering',
+  roleTitle: 'Mechanical Engineer · CTO',
   subheadline:
     '12+ years designing, building, and commissioning industrial robotic systems across defense, aerospace, EV battery manufacturing, and heavy industry. I started in concept CAD and grew into leading engineering teams—while staying directly involved in SolidWorks, shop-floor assembly, and on-site commissioning.',
   email: 'oytun@ugurel.net',
