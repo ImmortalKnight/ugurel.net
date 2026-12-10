@@ -549,6 +549,30 @@ export const LabSchematic: React.FC<{ kind: LabSchematicKind }> = ({ kind }) => 
           <text x="40" y="99" fill="#64748B" fontSize="7" fontFamily="JetBrains Mono, monospace">MANUAL LATHE &amp; MILL // METAL PARTS</text>
         </svg>
       );
+    case 'github':
+      return (
+        <svg viewBox="0 0 260 110" fill="none" className="h-full w-full">
+          {/* Main Branch Line */}
+          <line x1="38" y1="42" x2="222" y2="42" stroke="#475569" strokeWidth="1.8" />
+          {/* Feature Branch Curve */}
+          <path
+            d="M84 42 C102 42, 102 72, 120 72 L162 72 C180 72, 180 42, 198 42"
+            stroke="#38BDF8"
+            strokeWidth="1.6"
+            strokeDasharray="6 4"
+            className="animate-dash-flow"
+          />
+          {/* Commit Nodes */}
+          <circle cx="52" cy="42" r="4.5" fill="#0E121A" stroke="#94A3B8" strokeWidth="1.6" />
+          <circle cx="84" cy="42" r="4.5" fill="#0E121A" stroke="#38BDF8" strokeWidth="1.6" />
+          <circle cx="141" cy="72" r="4.5" fill="#0E121A" stroke="#FF5722" strokeWidth="1.6" />
+          <circle cx="198" cy="42" r="5" fill="#0E121A" stroke="#FF5722" strokeWidth="1.8" />
+          <circle cx="198" cy="42" r="9" stroke="#FF5722" strokeOpacity="0.35" strokeWidth="1" className="animate-pulse-slow" />
+
+          <text x="38" y="25" fill="#64748B" fontSize="7" fontFamily="JetBrains Mono, monospace">github.com/ImmortalKnight</text>
+          <text x="38" y="97" fill="#64748B" fontSize="7" fontFamily="JetBrains Mono, monospace">MAIN // REPOS &amp; SIDE PROJECTS</text>
+        </svg>
+      );
     case 'electronics':
       return (
         <svg viewBox="0 0 260 110" fill="none" className="h-full w-full">

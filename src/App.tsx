@@ -149,7 +149,12 @@ export default function App() {
 
             {/* Subtle soft readability vignette behind left text */}
             <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-[#080A0F]/85 via-[#080A0F]/45 to-transparent lg:w-3/5"
+              className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-[#080A0F]/82 via-[#080A0F]/40 to-transparent lg:w-3/5"
+              aria-hidden="true"
+            />
+            {/* Top-left warm industrial accent wash for balanced Hero depth */}
+            <div
+              className="pointer-events-none absolute -top-28 -left-24 z-[1] h-80 w-80 rounded-full bg-[#FF5722]/[0.06] blur-[120px]"
               aria-hidden="true"
             />
 
@@ -286,9 +291,9 @@ export default function App() {
                 Industrial Robotics Projects
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-400">
-                Systems I helped design, build, and commission at Intecro Robotics and Intecro
-                Emobility. Many defense and industrial lines are under NDA, so cards use
-                simplified schematics alongside public videos and references.
+                Some systems I helped design, build, and commission throughout my career. Many
+                defense and industrial lines are under NDA, so cards use simplified schematics
+                alongside public videos and references.
               </p>
             </div>
 
@@ -406,9 +411,9 @@ export default function App() {
                 Career History
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-400">
-                11+ years across the Intecro group in Ankara, Bursa, and Chicago—starting in
-                concept CAD and moving into project management, engineering leadership, and U.S.
-                operations.
+                12+ years on the job across companies including the Intecro group in Ankara, Bursa,
+                and Chicago—starting in concept CAD and moving into project management, engineering
+                leadership, and U.S. operations.
               </p>
             </div>
 
@@ -594,8 +599,8 @@ export default function App() {
                   </div>
                 </div>
                 <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-400">
-                  If you’re hiring for a hands-on engineering leadership role or want to talk
-                  robotics and automation, feel free to reach out directly.
+                  If you’re looking for a hands-on engineering leader or want to talk robotics and
+                  automation, feel free to reach out directly.
                 </p>
                 <p className="mt-5 font-mono text-xs text-slate-500">
                   {PROFILE.availability}

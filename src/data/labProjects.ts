@@ -20,7 +20,8 @@ export type LabSchematicKind =
   | 'python'
   | 'homelab'
   | 'electronics'
-  | 'machining';
+  | 'machining'
+  | 'github';
 
 export interface LabProject {
   id: string;
@@ -35,6 +36,7 @@ export interface LabProject {
   image?: string;
   /** Optional GitHub repo or writeup link */
   link?: string;
+  linkLabel?: string;
   schematicKind: LabSchematicKind;
 }
 
@@ -145,5 +147,20 @@ export const LAB_PROJECTS: LabProject[] = [
       'Staying hands-on with manual machining tolerances, cutting feeds, and real metal stock keeps DFM judgment grounded.',
     stack: ['Machining', 'Fixtures', 'Metalwork'],
     schematicKind: 'machining',
+  },
+  {
+    id: 'github-repositories',
+    tag: '09',
+    featured: false,
+    title: 'GitHub Repositories',
+    category: 'AI & Automation',
+    summary:
+      'Check my GitHub repositories for other software projects, small utilities, configs, and ongoing experiments.',
+    details:
+      'Public repos for personal software tools, scripts, and experiments—including the source for this site and other side builds as I clean them up and publish them.',
+    stack: ['GitHub', 'Software Projects', 'Utilities'],
+    link: 'https://github.com/ImmortalKnight',
+    linkLabel: 'GitHub',
+    schematicKind: 'github',
   },
 ];

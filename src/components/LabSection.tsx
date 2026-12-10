@@ -153,7 +153,7 @@ export const LabSection: React.FC = () => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-mono text-xs text-[#FF6E40] hover:underline"
                         >
-                          Link <ExternalLink className="h-3 w-3" />
+                          {item.linkLabel ?? 'Link'} <ExternalLink className="h-3 w-3" />
                         </a>
                       )}
                     </div>

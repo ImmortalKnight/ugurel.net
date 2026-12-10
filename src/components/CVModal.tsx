@@ -106,7 +106,7 @@ export const CVModal: React.FC<CVModalProps> = ({ open, onClose }) => {
               Summary
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
-              Mechanical engineer and engineering leader with 11+ years designing, building, and commissioning
+              Mechanical engineer and engineering leader with 12+ years designing, building, and commissioning
               industrial robotic systems across defense, aerospace, EV battery manufacturing, rail, and heavy
               industry. Progressed from Concept Designer and Project Manager to VP of Engineering and CTO while
               staying hands-on alongside teams in SolidWorks/NX design, DFM reviews, mechanical assembly, and

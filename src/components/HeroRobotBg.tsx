@@ -47,8 +47,13 @@ const normalizeAngle = (a: number) => {
 export const HeroRobotBg: React.FC<HeroRobotBgProps> = ({ containerRef }) => {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const envOuterRef = useRef<SVGCircleElement | null>(null);
+  const envMidRef = useRef<SVGCircleElement | null>(null);
   const envInnerRef = useRef<SVGCircleElement | null>(null);
+  const datumVertRef = useRef<SVGLineElement | null>(null);
   const floorLineRef = useRef<SVGLineElement | null>(null);
+  const floorTicksRef = useRef<SVGGElement | null>(null);
+  const baseGlowRef = useRef<SVGCircleElement | null>(null);
+  const tcpGlowRef = useRef<SVGCircleElement | null>(null);
   const baseGroupRef = useRef<SVGGElement | null>(null);
 
   const link1OuterRef = useRef<SVGLineElement | null>(null);
@@ -352,6 +357,7 @@ export const HeroRobotBg: React.FC<HeroRobotBgProps> = ({ containerRef }) => {
         svgRef.current.setAttribute('viewBox', `0 0 ${width} ${height}`);
       }
       const totalReach = geom.l1 + geom.l2 + geom.l3;
+      const midReach = totalReach * 0.68;
       const innerReach = Math.abs(geom.l1 - geom.l2) + geom.l3 + 30;
 
       if (envOuterRef.current) {
@@ -359,16 +365,49 @@ export const HeroRobotBg: React.FC<HeroRobotBgProps> = ({ containerRef }) => {
         envOuterRef.current.setAttribute('cy', String(geom.by));
         envOuterRef.current.setAttribute('r', String(totalReach));
       }
+      if (envMidRef.current) {
+        envMidRef.current.setAttribute('cx', String(geom.bx));
+        envMidRef.current.setAttribute('cy', String(geom.by));
+        envMidRef.current.setAttribute('r', String(midReach));
+      }
       if (envInnerRef.current) {
         envInnerRef.current.setAttribute('cx', String(geom.bx));
         envInnerRef.current.setAttribute('cy', String(geom.by));
         envInnerRef.current.setAttribute('r', String(innerReach));
+      }
+      if (baseGlowRef.current) {
+        baseGlowRef.current.setAttribute('cx', String(geom.bx - totalReach * 0.22));
+        baseGlowRef.current.setAttribute('cy', String(geom.by - totalReach * 0.34));
+        baseGlowRef.current.setAttribute('r', String(totalReach * 0.85));
+      }
+      if (datumVertRef.current) {
+        datumVertRef.current.setAttribute('x1', String(geom.bx));
+        datumVertRef.current.setAttribute('x2', String(geom.bx));
+        datumVertRef.current.setAttribute('y1', '0');
+        datumVertRef.current.setAttribute('y2', String(geom.by + 24));
       }
       if (floorLineRef.current) {
         floorLineRef.current.setAttribute('x1', '0');
         floorLineRef.current.setAttribute('x2', String(width));
         floorLineRef.current.setAttribute('y1', String(geom.by + 24));
         floorLineRef.current.setAttribute('y2', String(geom.by + 24));
+      }
+      if (floorTicksRef.current) {
+        const yFloor = geom.by + 24;
+        const step = 96;
+        const lines: string[] = [];
+        for (let x = geom.bx; x >= 24; x -= step) {
+          const major = Math.round((geom.bx - x) / step) % 2 === 0;
+          lines.push(
+            `<line x1="${x}" y1="${yFloor}" x2="${x}" y2="${yFloor - (major ? 8 : 4)}" stroke="#334155" stroke-opacity="${major ? 0.55 : 0.3}" stroke-width="1" />`
+          );
+        }
+        for (let x = geom.bx + step; x <= width - 24; x += step) {
+          lines.push(
+            `<line x1="${x}" y1="${yFloor}" x2="${x}" y2="${yFloor - 4}" stroke="#334155" stroke-opacity="0.3" stroke-width="1" />`
+          );
+        }
+        floorTicksRef.current.innerHTML = lines.join('');
       }
       if (baseGroupRef.current) {
         baseGroupRef.current.setAttribute('transform', `translate(${geom.bx}, ${geom.by})`);
@@ -470,6 +509,10 @@ export const HeroRobotBg: React.FC<HeroRobotBgProps> = ({ containerRef }) => {
           'transform',
           `translate(${fk.finalTcpX}, ${fk.finalTcpY}) rotate(${deg})`
         );
+      }
+      if (tcpGlowRef.current) {
+        tcpGlowRef.current.setAttribute('cx', String(fk.finalTcpX));
+        tcpGlowRef.current.setAttribute('cy', String(fk.finalTcpY));
       }
 
       if (targetTetherRef.current) {
@@ -631,24 +674,60 @@ export const HeroRobotBg: React.FC<HeroRobotBgProps> = ({ containerRef }) => {
       aria-hidden="true"
     >
       <svg ref={svgRef} className="h-full w-full" fill="none">
+        <defs>
+          <radialGradient id="heroWorkEnvGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.11" />
+            <stop offset="48%" stopColor="#1E3A5F" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#080A0F" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="heroTcpSpotlight" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FF5722" stopOpacity="0.18" />
+            <stop offset="45%" stopColor="#FF5722" stopOpacity="0.05" />
+            <stop offset="100%" stopColor="#FF5722" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Soft Atmospheric Work-Envelope Glow */}
+        <circle ref={baseGlowRef} fill="url(#heroWorkEnvGlow)" />
+
+        {/* Dynamic Subtle TCP Spotlight Following the Tool Tip */}
+        <circle ref={tcpGlowRef} r="130" fill="url(#heroTcpSpotlight)" />
+
         {/* Kinematic Work Envelope Arcs */}
         <circle
           ref={envOuterRef}
-          stroke="#94A3B8"
-          strokeOpacity="0.1"
+          stroke="#38BDF8"
+          strokeOpacity="0.13"
           strokeWidth="1"
           strokeDasharray="5 7"
         />
         <circle
+          ref={envMidRef}
+          stroke="#94A3B8"
+          strokeOpacity="0.07"
+          strokeWidth="1"
+          strokeDasharray="2 8"
+        />
+        <circle
           ref={envInnerRef}
           stroke="#94A3B8"
-          strokeOpacity="0.06"
+          strokeOpacity="0.07"
           strokeWidth="1"
           strokeDasharray="3 6"
         />
 
-        {/* Floor Datum Line */}
-        <line ref={floorLineRef} stroke="#1E2738" strokeWidth="1" />
+        {/* Vertical Base Datum Centerline */}
+        <line
+          ref={datumVertRef}
+          stroke="#38BDF8"
+          strokeOpacity="0.08"
+          strokeWidth="1"
+          strokeDasharray="4 6"
+        />
+
+        {/* Floor Datum Line & CAD Scale Ticks */}
+        <line ref={floorLineRef} stroke="#232E42" strokeWidth="1" />
+        <g ref={floorTicksRef} />
 
         {/* Faint tether when pointer extends past reach boundary */}
         <line

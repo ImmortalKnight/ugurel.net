@@ -4,7 +4,7 @@ export const PROFILE = {
   brandSub: 'MECHANICAL & ROBOTICS',
   roleTitle: 'Mechanical Engineer · CTO & VP of Engineering',
   subheadline:
-    '11+ years designing, building, and commissioning industrial robotic systems across defense, aerospace, EV battery manufacturing, and heavy industry. I started in concept CAD and grew into leading engineering teams—while staying directly involved in SolidWorks, shop-floor assembly, and on-site commissioning.',
+    '12+ years designing, building, and commissioning industrial robotic systems across defense, aerospace, EV battery manufacturing, and heavy industry. I started in concept CAD and grew into leading engineering teams—while staying directly involved in SolidWorks, shop-floor assembly, and on-site commissioning.',
   email: 'oytun@ugurel.net',
   linkedin: 'https://www.linkedin.com/in/oytun-ugurel',
   linkedinLabel: 'linkedin.com/in/oytun-ugurel',
@@ -13,12 +13,12 @@ export const PROFILE = {
     'Open to engineering leadership roles in the U.S. & globally · Valid B1/B2 visa (available for on-site interviews) · EST-compatible hours',
   metrics: [
     {
-      value: '11+ yrs',
+      value: '12+ yrs',
       label: 'Industrial robotics & automation',
       detail: 'Concept Designer → PM → VP → CTO',
     },
     {
-      value: '6 sectors',
+      value: '6+ sectors',
       label: 'Defense, aerospace, EV, rail, energy',
       detail: 'Custom cells & turnkey lines',
     },
