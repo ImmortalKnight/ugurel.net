@@ -23,9 +23,9 @@ export const PROFILE = {
       detail: 'Custom cells & turnkey lines',
     },
     {
-      value: '120 m',
-      label: 'Largest automated welding span',
-      detail: 'Multi-robot & 12-axis gantries',
+      value: '150+ m',
+      label: 'Largest automation span',
+      detail: 'Multi-robot & 12+ axis gantries',
     },
     {
       value: 'End-to-end',
@@ -62,7 +62,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     title: 'Mechanical Assembly',
     description:
       'Working alongside mechanical and electrical engineers on the shop floor during cell build, external-axis alignment, and safety integration.',
-    tools: '6–12 Axis Cells · Positioners · EOAT · Safety PLCs',
+    tools: '6–12+ Axis Cells · Positioners · EOAT · Safety PLCs',
   },
   {
     step: '04',

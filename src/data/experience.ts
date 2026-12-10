@@ -118,7 +118,7 @@ export const TECHNICAL_STACK = {
     'Cross-Discipline Engineering Leadership',
     'Mechanical & Tooling Design (DFM)',
     'Factory / Cell Layout & Simulation',
-    '6-Axis to 12-Axis Kinematics & Gantries',
+    '6–12+ Axis Kinematics & Gantries',
     'Robot & Cobot System Integration',
     'Shop-Floor Assembly & On-Site Commissioning',
   ],

@@ -120,7 +120,7 @@ export const CVModal: React.FC<CVModalProps> = ({ open, onClose }) => {
               Selected Projects
             </h2>
             <div className="mt-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-              {FLAGSHIP_PROJECTS.map((p) => (
+              {FLAGSHIP_PROJECTS.filter((p) => p.featured).map((p) => (
                 <div key={p.id} className="rounded border border-slate-200 bg-slate-50/70 px-2.5 py-1.5">
                   <div className="text-[11px] font-bold text-slate-900">{p.shortTitle}</div>
                   <div className="text-[10.5px] leading-snug text-slate-600">

@@ -10,21 +10,20 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
   switch (id) {
     case 'ordnance':
       return (
-        <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="35mm Ordnance & Thermal Coating Cell Schematic">
+        <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="35mm Ordnance Production Cell Schematic">
           {/* Outer EX-proof safety zone boundary */}
-          <rect x="20" y="18" width="380" height="174" rx="6" stroke="#FF5722" strokeOpacity="0.4" strokeDasharray="6 4" />
-          <text x="30" y="33" fill="#FF5722" fontSize="8" fontFamily="JetBrains Mono, monospace">ZONE 1 // EX-PROOF ENCLOSURE</text>
-          <text x="315" y="33" fill="#64748B" fontSize="8" fontFamily="JetBrains Mono, monospace">ZERO-SPARK</text>
+          <rect x="24" y="18" width="372" height="174" rx="6" stroke="#FF5722" strokeOpacity="0.4" strokeDasharray="6 4" />
+          <text x="36" y="34" fill="#FF5722" fontSize="8" fontFamily="JetBrains Mono, monospace">ZONE 1 // EX-PROOF CELL</text>
+          <text x="312" y="34" fill="#64748B" fontSize="8" fontFamily="JetBrains Mono, monospace">35MM AHEAD</text>
 
-          {/* Rotary Indexing Table */}
-          <circle cx="135" cy="112" r="52" stroke="#38BDF8" strokeOpacity="0.35" strokeDasharray="3 3" />
-          <circle cx="135" cy="112" r="36" fill="#0E1420" stroke="#64748B" strokeWidth="1.5" />
-          <circle cx="135" cy="112" r="10" stroke="#38BDF8" strokeWidth="1.2" />
-          {/* 4 Ordnance Shell Stations */}
-          {[0, 90, 180, 270].map((deg) => {
+          {/* 6-Station Precision Indexing Table */}
+          <circle cx="176" cy="112" r="58" stroke="#38BDF8" strokeOpacity="0.32" strokeDasharray="3 3" />
+          <circle cx="176" cy="112" r="42" fill="#0E1420" stroke="#64748B" strokeWidth="1.5" />
+          <circle cx="176" cy="112" r="12" stroke="#38BDF8" strokeWidth="1.2" />
+          {[0, 60, 120, 180, 240, 300].map((deg) => {
             const rad = (deg * Math.PI) / 180;
-            const cx = 135 + Math.cos(rad) * 24;
-            const cy = 112 + Math.sin(rad) * 24;
+            const cx = 176 + Math.cos(rad) * 28;
+            const cy = 112 + Math.sin(rad) * 28;
             return (
               <g key={deg}>
                 <circle cx={cx} cy={cy} r="5.5" fill="#131B2B" stroke="#FF5722" strokeWidth="1.4" />
@@ -32,31 +31,57 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
               </g>
             );
           })}
-          <text x="93" y="177" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">4-STA INDEX TABLE</text>
 
-          {/* Thermal Coating Booth & High-Speed Shell Profile */}
-          <path d="M235 84 L298 84 L322 98 L322 108 L298 122 L235 122 Z" fill="#111827" stroke="#94A3B8" strokeWidth="1.4" />
-          <line x1="235" y1="103" x2="335" y2="103" stroke="#38BDF8" strokeOpacity="0.45" strokeDasharray="4 3" />
-          {/* Coating Nozzle Robot Arm */}
-          <path d="M358 164 L358 136 L334 114 L304 128" stroke="#F4F6FA" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="358" cy="164" r="6" fill="#080A0F" stroke="#FF5722" strokeWidth="2" />
-          <circle cx="334" cy="114" r="4" fill="#080A0F" stroke="#FF5722" strokeWidth="1.8" />
-          {/* Spray Cone */}
-          <path d="M302 127 L278 121 L286 109 Z" fill="#FF5722" fillOpacity="0.28" stroke="#FF5722" strokeWidth="1" className="animate-scan-beam" />
+          {/* Input Conveyor */}
+          <rect x="40" y="102" width="70" height="20" rx="2" fill="#101724" stroke="#475569" strokeWidth="1.2" />
+          <line x1="46" y1="112" x2="104" y2="112" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="5 4" className="animate-dash-flow" />
 
-          {/* Dimension Line */}
-          <line x1="235" y1="68" x2="322" y2="68" stroke="#38BDF8" strokeWidth="1" />
-          <line x1="235" y1="63" x2="235" y2="73" stroke="#38BDF8" strokeWidth="1" />
-          <line x1="322" y1="63" x2="322" y2="73" stroke="#38BDF8" strokeWidth="1" />
-          <text x="247" y="63" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">UNIFORM COAT</text>
-          <text x="234" y="177" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">THERMAL BARRIER CELL</text>
+          {/* Ex-Proof Handling Robot */}
+          <path d="M336 164 L336 128 L292 88 L234 106" stroke="#F4F6FA" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="336" cy="164" r="6.5" fill="#080A0F" stroke="#FF5722" strokeWidth="2" />
+          <circle cx="292" cy="88" r="4.5" fill="#080A0F" stroke="#FF5722" strokeWidth="1.8" />
+          <circle cx="234" cy="106" r="3" fill="#38BDF8" />
+
+          <text x="116" y="182" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">6-STA INDEXING // ZERO-SPARK HANDLING</text>
         </svg>
       );
 
-    case 'composite-waam':
+    case 'coating':
+      return (
+        <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="High-Speed Ordnance Thermal Coating Cell Schematic">
+          <rect x="24" y="18" width="372" height="174" rx="6" stroke="#38BDF8" strokeOpacity="0.32" strokeDasharray="5 4" />
+          <text x="36" y="34" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">THERMAL BARRIER COATING BOOTH</text>
+
+          {/* Rotary Drive Headstock */}
+          <rect x="52" y="80" width="28" height="62" rx="2" fill="#131B2B" stroke="#64748B" strokeWidth="1.4" />
+          <path d="M58 68 A12 7 0 0 1 78 68" stroke="#38BDF8" strokeWidth="1.3" fill="none" />
+          <polygon points="78,68 72,64 74,71" fill="#38BDF8" />
+
+          {/* High-Speed Ordnance Aerodynamic Profile */}
+          <path d="M80 92 L200 92 L248 106 L248 116 L200 130 L80 130 Z" fill="#111827" stroke="#94A3B8" strokeWidth="1.6" />
+          <line x1="74" y1="111" x2="262" y2="111" stroke="#38BDF8" strokeOpacity="0.4" strokeDasharray="4 3" />
+          {/* Coated Thermal Layer Highlight */}
+          <path d="M108 92 L200 92 L244 105 M108 130 L200 130 L244 117" stroke="#FF5722" strokeWidth="2.2" strokeOpacity="0.85" />
+
+          {/* Dimension Callout */}
+          <line x1="108" y1="74" x2="244" y2="74" stroke="#38BDF8" strokeWidth="1" />
+          <line x1="108" y1="69" x2="108" y2="79" stroke="#38BDF8" strokeWidth="1" />
+          <line x1="244" y1="69" x2="244" y2="79" stroke="#38BDF8" strokeWidth="1" />
+          <text x="134" y="69" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">UNIFORM LAYER PROFILE</text>
+
+          {/* 6-Axis Coating Robot & Spray Cone */}
+          <path d="M352 168 L352 134 L314 102 L268 134" stroke="#F4F6FA" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="352" cy="168" r="6.5" fill="#080A0F" stroke="#FF5722" strokeWidth="2" />
+          <circle cx="314" cy="102" r="4.5" fill="#080A0F" stroke="#FF5722" strokeWidth="1.8" />
+          <path d="M266 134 L224 126 L238 113 Z" fill="#FF5722" fillOpacity="0.3" stroke="#FF5722" strokeWidth="1" className="animate-scan-beam" />
+
+          <text x="40" y="180" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">ROTARY SYNC // CONSTANT NOZZLE STANDOFF</text>
+        </svg>
+      );
+
+    case 'composite':
       return (
         <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="9-Axis Composite Filament Winding Schematic">
-          {/* Axis reference */}
           <line x1="24" y1="168" x2="396" y2="168" stroke="#334155" strokeWidth="1" />
           <text x="28" y="30" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">9-AXIS TENSION &amp; FORCE CONTROL</text>
 
@@ -85,7 +110,6 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
             strokeOpacity="0.65"
           />
 
-          {/* Rotation Arrow */}
           <path d="M52 74 A16 10 0 0 1 78 74" stroke="#38BDF8" strokeWidth="1.4" fill="none" />
           <polygon points="78,74 72,70 74,77" fill="#38BDF8" />
           <text x="44" y="64" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">A7 ROTARY</text>
@@ -97,11 +121,59 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
           <circle cx="316" cy="84" r="4.5" fill="#080A0F" stroke="#FF5722" strokeWidth="1.8" />
           <circle cx="268" cy="78" r="4" fill="#080A0F" stroke="#38BDF8" strokeWidth="1.6" />
 
-          {/* Fiber Tension Line */}
           <line x1="218" y1="96" x2="178" y2="112" stroke="#FF5722" strokeWidth="1.6" strokeDasharray="4 2" className="animate-dash-flow" />
           <circle cx="178" cy="112" r="3" fill="#FF5722" />
           <text x="296" y="185" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">6-AXIS + MANDREL</text>
           <text x="44" y="185" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">GÖKBEY ROTOR MANDREL</text>
+        </svg>
+      );
+
+    case 'waam':
+      return (
+        <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="Robotic Wire Arc Additive Manufacturing Schematic">
+          <text x="26" y="30" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">ROBOTIC WAAM // MULTI-PASS DEPOSITION</text>
+
+          {/* Base Floor & Tilt-Rotary Build Table */}
+          <line x1="24" y1="170" x2="396" y2="170" stroke="#334155" strokeWidth="1.2" />
+          <rect x="84" y="154" width="136" height="16" rx="2" fill="#131B2B" stroke="#64748B" strokeWidth="1.4" />
+          <rect x="96" y="144" width="112" height="10" rx="1" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.2" />
+
+          {/* Stacked Additive Metal Layers (Aerospace Cone / Wall Profile) */}
+          {[0, 1, 2, 3, 4, 5, 6].map((layer) => {
+            const y = 138 - layer * 7.5;
+            const inset = layer * 5;
+            const isTop = layer === 6;
+            return (
+              <rect
+                key={layer}
+                x={110 + inset}
+                y={y}
+                width={84 - inset * 2}
+                height="5.5"
+                rx="2.5"
+                fill={isTop ? '#FF5722' : '#0F172A'}
+                fillOpacity={isTop ? 0.35 : 1}
+                stroke={isTop ? '#FF5722' : '#64748B'}
+                strokeWidth="1.2"
+              />
+            );
+          })}
+
+          {/* WAAM Robot + Wire-Feed Torch */}
+          <path d="M342 170 L342 120 L292 64 L218 64 L166 78" stroke="#F4F6FA" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="342" cy="170" r="6.5" fill="#080A0F" stroke="#FF5722" strokeWidth="2" />
+          <circle cx="292" cy="64" r="4.5" fill="#080A0F" stroke="#FF5722" strokeWidth="1.8" />
+          <circle cx="218" cy="64" r="4" fill="#080A0F" stroke="#38BDF8" strokeWidth="1.6" />
+
+          {/* Active Arc Bead Glow */}
+          <line x1="166" y1="78" x2="156" y2="91" stroke="#FF5722" strokeWidth="2.2" />
+          <circle cx="156" cy="92" r="8" fill="#FF5722" fillOpacity="0.22" className="animate-pulse-slow" />
+          <circle cx="156" cy="92" r="2.8" fill="#FF5722" />
+
+          {/* Thermal Sensor Callout */}
+          <line x1="78" y1="92" x2="132" y2="92" stroke="#38BDF8" strokeOpacity="0.45" strokeDasharray="3 3" />
+          <text x="34" y="88" fill="#38BDF8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">LAYER N</text>
+          <text x="26" y="190" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">WIRE-FEED ARC // THERMAL &amp; PATH CONTROL</text>
         </svg>
       );
 
@@ -110,11 +182,9 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
         <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="Automated EV Battery Module & Pack Line Schematic">
           <text x="24" y="28" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">EV BATTERY MODULE &amp; PACK AUTOMATION LINE</text>
 
-          {/* Main Automated Conveyor Track */}
           <rect x="24" y="122" width="372" height="22" rx="3" fill="#101724" stroke="#475569" strokeWidth="1.4" />
           <line x1="34" y1="133" x2="386" y2="133" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="8 6" className="animate-dash-flow" />
 
-          {/* 4 Modular Stations */}
           {[
             { x: 42, label: 'ST-01', sub: 'CELL STACK', active: false },
             { x: 134, label: 'ST-02', sub: 'LASER WELD', active: true },
@@ -122,7 +192,6 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
             { x: 318, label: 'ST-04', sub: 'HV EOL QA', active: false },
           ].map((st) => (
             <g key={st.label}>
-              {/* Station Portal */}
               <rect
                 x={st.x}
                 y="54"
@@ -133,7 +202,6 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
                 stroke={st.active ? '#FF5722' : '#475569'}
                 strokeWidth="1.3"
               />
-              {/* Battery Cell / Pack Matrix inside station */}
               <rect x={st.x + 12} y="76" width="40" height="20" rx="2" fill="#0B1120" stroke="#38BDF8" strokeWidth="1" />
               {[0, 1, 2, 3, 4].map((c) => (
                 <line
@@ -146,7 +214,6 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
                   strokeWidth="2.2"
                 />
               ))}
-              {/* Laser/Robot drop indicator */}
               {st.active && (
                 <line x1={st.x + 32} y1="54" x2={st.x + 32} y2="75" stroke="#FF5722" strokeWidth="1.4" className="animate-scan-beam" />
               )}
@@ -155,7 +222,6 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
             </g>
           ))}
 
-          {/* High-voltage interlock bar */}
           <line x1="24" y1="182" x2="396" y2="182" stroke="#1E293B" strokeWidth="1" />
           <text x="24" y="195" fill="#64748B" fontSize="7.5" fontFamily="JetBrains Mono, monospace">HV SAFETY INTERLOCK // TRACEABILITY MES // TAKT SYNC</text>
         </svg>
@@ -164,43 +230,34 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
     case 'wagon-120m':
       return (
         <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="120-Meter Aluminum Railcar Welding Line Schematic">
-          {/* 120m Dimension Span */}
           <line x1="24" y1="30" x2="396" y2="30" stroke="#38BDF8" strokeWidth="1.2" />
           <line x1="24" y1="24" x2="24" y2="36" stroke="#38BDF8" strokeWidth="1.2" />
           <line x1="396" y1="24" x2="396" y2="36" stroke="#38BDF8" strokeWidth="1.2" />
-          <rect x="148" y="21" width="124" height="18" fill="#0E121A" />
+          <rect x="148" y="21" width="124" height="18" fill="#090C12" />
           <text x="156" y="33" fill="#38BDF8" fontSize="9" fontFamily="JetBrains Mono, monospace">L = 120,000 mm SPAN</text>
 
-          {/* Overhead Linear Track Beam */}
           <rect x="24" y="54" width="372" height="10" fill="#1E293B" stroke="#64748B" strokeWidth="1.2" />
 
-          {/* Moving Dual Synchronized Gantry Carriages */}
           <g className="animate-gantry-slide">
-            {/* Gantry 1 */}
             <rect x="86" y="50" width="32" height="18" rx="2" fill="#FF5722" fillOpacity="0.2" stroke="#FF5722" strokeWidth="1.5" />
             <path d="M102 68 L102 88 L118 106" stroke="#F4F6FA" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="118" cy="106" r="3" fill="#FF5722" className="animate-pulse-slow" />
-            {/* Gantry 2 */}
             <rect x="236" y="50" width="32" height="18" rx="2" fill="#FF5722" fillOpacity="0.2" stroke="#FF5722" strokeWidth="1.5" />
             <path d="M252 68 L252 88 L236 106" stroke="#F4F6FA" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="236" cy="106" r="3" fill="#FF5722" className="animate-pulse-slow" />
           </g>
 
-          {/* Full-length Aluminum Railcar Body Profile */}
           <path
             d="M44 114 L376 114 L384 124 L384 156 L36 156 L36 124 Z"
             fill="#111827"
             stroke="#94A3B8"
             strokeWidth="1.6"
           />
-          {/* Extrusion Seam Line */}
           <line x1="42" y1="126" x2="378" y2="126" stroke="#FF5722" strokeOpacity="0.65" strokeDasharray="5 3" />
-          {/* Railcar Windows */}
           {[62, 108, 154, 200, 246, 292, 338].map((wx) => (
             <rect key={wx} x={wx} y="131" width="28" height="14" rx="2" fill="#080A0F" stroke="#475569" strokeWidth="1" />
           ))}
 
-          {/* Ground Rail Bogie Supports */}
           <line x1="20" y1="168" x2="400" y2="168" stroke="#475569" strokeWidth="2" />
           <circle cx="88" cy="162" r="5" fill="#0E121A" stroke="#64748B" strokeWidth="1.5" />
           <circle cx="106" cy="162" r="5" fill="#0E121A" stroke="#64748B" strokeWidth="1.5" />
@@ -216,16 +273,13 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
         <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="12-Axis Coordinated Overhead Gantry Schematic">
           <text x="26" y="28" fill="#FF5722" fontSize="8" fontFamily="JetBrains Mono, monospace">12-AXIS COORDINATED GANTRY // U.S. ENERGY</text>
 
-          {/* Heavy H-Frame Overhead Gantry Columns & Bridge */}
           <rect x="46" y="46" width="14" height="126" fill="#131B2B" stroke="#64748B" strokeWidth="1.5" />
           <rect x="360" y="46" width="14" height="126" fill="#131B2B" stroke="#64748B" strokeWidth="1.5" />
           <rect x="40" y="44" width="340" height="14" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.5" />
 
-          {/* X-Y-Z Linear Carriage */}
           <rect x="158" y="40" width="104" height="22" rx="2" fill="#0F172A" stroke="#38BDF8" strokeWidth="1.6" />
           <text x="179" y="54" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">X / Y / Z + R</text>
 
-          {/* Twin Coordinated Inverted Manipulators */}
           <path d="M180 62 L180 86 L160 108 L178 124" stroke="#F4F6FA" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M240 62 L240 86 L260 108 L242 124" stroke="#F4F6FA" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="180" cy="86" r="3.5" fill="#080A0F" stroke="#FF5722" strokeWidth="1.8" />
@@ -233,54 +287,77 @@ export const ProjectSchematic: React.FC<SchematicProps> = ({ id, className = '' 
           <circle cx="178" cy="124" r="3.5" fill="#FF5722" className="animate-pulse-slow" />
           <circle cx="242" cy="124" r="3.5" fill="#FF5722" className="animate-pulse-slow" />
 
-          {/* Heavy Structural Cylindrical/Thick-Plate Weldment on Positioner */}
           <ellipse cx="210" cy="144" rx="54" ry="18" fill="#111827" stroke="#94A3B8" strokeWidth="1.6" />
           <ellipse cx="210" cy="144" rx="34" ry="10" stroke="#FF5722" strokeOpacity="0.65" strokeDasharray="4 3" />
           <rect x="192" y="162" width="36" height="10" fill="#1E293B" stroke="#64748B" strokeWidth="1.2" />
 
-          {/* Ground Baseline */}
           <line x1="26" y1="172" x2="394" y2="172" stroke="#475569" strokeWidth="1.8" />
           <text x="104" y="192" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">SYNCHRONIZED HEAVY WELDMENT POSITIONER</text>
         </svg>
       );
 
-    case 'metalg-robital':
+    case 'metalg':
       return (
-        <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="MetalG R2020 6-Axis Robot Arm & Robital Positioner Schematic">
-          <text x="24" y="28" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">METALG R2020 (6-AXIS) + ROBITAL POSITIONER</text>
+        <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="MetalG R2020 6-Axis Industrial Robot Arm Schematic">
+          <text x="26" y="28" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">METALG R2020 // 6-AXIS PROTOTYPE</text>
 
           {/* Reach Envelope Arc */}
-          <path d="M98 166 A102 102 0 0 1 200 64" stroke="#38BDF8" strokeOpacity="0.3" strokeDasharray="4 4" />
+          <circle cx="144" cy="148" r="118" stroke="#38BDF8" strokeOpacity="0.18" strokeDasharray="4 4" />
+          <line x1="36" y1="172" x2="384" y2="172" stroke="#334155" strokeWidth="1.2" />
 
-          {/* 6-Axis Industrial Robot Arm (Orthographic Profile) */}
-          <rect x="74" y="156" width="54" height="14" rx="2" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.5" />
-          <path d="M101 156 L101 124 L132 72 L198 76 L216 92" stroke="#F4F6FA" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-          {/* Joint Markers J1 - J6 */}
+          {/* Pedestal + 6-Axis Arm */}
+          <rect x="112" y="156" width="64" height="16" rx="2" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.5" />
+          <path d="M144 156 L144 122 L182 64 L268 72 L292 94" stroke="#F4F6FA" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+
           {[
-            { x: 101, y: 154, label: 'J1' },
-            { x: 101, y: 124, label: 'J2' },
-            { x: 132, y: 72, label: 'J3' },
-            { x: 170, y: 74, label: 'J4' },
-            { x: 198, y: 76, label: 'J5' },
-            { x: 216, y: 92, label: 'J6' },
+            { x: 144, y: 154, label: 'J1' },
+            { x: 144, y: 122, label: 'J2' },
+            { x: 182, y: 64, label: 'J3' },
+            { x: 230, y: 68, label: 'J4' },
+            { x: 268, y: 72, label: 'J5' },
+            { x: 292, y: 94, label: 'J6' },
           ].map((j) => (
             <g key={j.label}>
-              <circle cx={j.x} cy={j.y} r="5.5" fill="#080A0F" stroke="#FF5722" strokeWidth="2" />
-              <text x={j.x - 16} y={j.y - 10} fill="#FF5722" fontSize="7.5" fontFamily="JetBrains Mono, monospace">{j.label}</text>
+              <circle cx={j.x} cy={j.y} r="6" fill="#080A0F" stroke="#FF5722" strokeWidth="2" />
+              <text x={j.x - 18} y={j.y - 10} fill="#FF5722" fontSize="8" fontFamily="JetBrains Mono, monospace">{j.label}</text>
             </g>
           ))}
 
-          {/* Robital 2-Axis Drop-Center Rotary Positioner */}
-          <rect x="266" y="156" width="112" height="14" rx="2" fill="#1E293B" stroke="#64748B" strokeWidth="1.4" />
-          <rect x="272" y="106" width="16" height="50" fill="#131B2B" stroke="#94A3B8" strokeWidth="1.4" />
-          <rect x="356" y="106" width="16" height="50" fill="#131B2B" stroke="#94A3B8" strokeWidth="1.4" />
-          {/* Tilting Cradle & Faceplate */}
-          <path d="M288 122 L356 122" stroke="#38BDF8" strokeWidth="2.5" />
-          <ellipse cx="322" cy="122" rx="24" ry="8" fill="#0E121A" stroke="#FF5722" strokeWidth="1.5" />
-          <text x="278" y="92" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">ROBITAL RP-AXIS</text>
+          {/* Flange Callout */}
+          <line x1="292" y1="94" x2="334" y2="94" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" />
+          <text x="304" y="88" fill="#38BDF8" fontSize="7.5" fontFamily="JetBrains Mono, monospace">10 KG TCP</text>
 
-          {/* Spec Callout Footer */}
-          <text x="26" y="192" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">PAYLOAD: 10 KG // REPEATABILITY: ±0.05 MM // DFM PRODUCTIZED</text>
+          <text x="36" y="192" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">REPEATABILITY: ±0.05 MM // MASS: ~150 KG // DFM</text>
+        </svg>
+      );
+
+    case 'robital':
+      return (
+        <svg viewBox="0 0 420 210" fill="none" className={className} role="img" aria-label="Robital Drop-Center Rotary Positioner Schematic">
+          <text x="26" y="28" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">ROBITAL // HEAVY-PAYLOAD POSITIONERS</text>
+
+          <line x1="28" y1="168" x2="392" y2="168" stroke="#334155" strokeWidth="1.2" />
+
+          {/* Heavy Weldment Base & Twin Towers */}
+          <rect x="64" y="152" width="292" height="16" rx="2" fill="#1E293B" stroke="#64748B" strokeWidth="1.4" />
+          <rect x="74" y="76" width="28" height="76" rx="2" fill="#131B2B" stroke="#94A3B8" strokeWidth="1.5" />
+          <rect x="318" y="84" width="24" height="68" rx="2" fill="#131B2B" stroke="#94A3B8" strokeWidth="1.5" />
+
+          {/* Tilt Axis Centerline */}
+          <line x1="60" y1="106" x2="360" y2="106" stroke="#38BDF8" strokeOpacity="0.4" strokeDasharray="5 4" />
+
+          {/* Drop-Center U-Cradle + Rotary Faceplate */}
+          <path d="M102 106 L124 106 L136 134 L284 134 L296 106 L318 106" stroke="#F4F6FA" strokeWidth="3.2" strokeLinejoin="round" />
+          <ellipse cx="210" cy="126" rx="52" ry="12" fill="#0F172A" stroke="#FF5722" strokeWidth="1.8" />
+          <ellipse cx="210" cy="126" rx="24" ry="5.5" stroke="#38BDF8" strokeWidth="1.1" strokeDasharray="3 3" />
+
+          {/* Axis Rotation Arrows */}
+          <path d="M64 62 A18 10 0 0 1 102 62" stroke="#FF5722" strokeWidth="1.5" fill="none" />
+          <polygon points="102,62 96,58 98,65" fill="#FF5722" />
+          <text x="64" y="52" fill="#FF5722" fontSize="8" fontFamily="JetBrains Mono, monospace">A1 TILT</text>
+          <text x="186" y="100" fill="#38BDF8" fontSize="8" fontFamily="JetBrains Mono, monospace">A2 ROTARY</text>
+
+          <text x="58" y="190" fill="#94A3B8" fontSize="8" fontFamily="JetBrains Mono, monospace">STANDARDIZED EXTERNAL AXES // MODULAR DRIVETRAIN</text>
         </svg>
       );
   }

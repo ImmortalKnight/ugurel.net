@@ -9,6 +9,8 @@ import {
   Menu,
   X,
   Play,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { PROFILE, LIFECYCLE_STAGES } from './data/profile';
 import {
@@ -42,16 +44,24 @@ const NAV_LINKS = [
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [activeProject, setActiveProject] = useState<FlagshipProject | null>(null);
   const [cvOpen, setCvOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const heroCanvasRef = useRef<HTMLDivElement | null>(null);
 
-  const filteredProjects =
+  const categoryProjects =
     selectedCategory === 'All'
       ? FLAGSHIP_PROJECTS
       : FLAGSHIP_PROJECTS.filter((p) => p.category === selectedCategory);
+
+  const visibleProjects =
+    selectedCategory === 'All' && !showAllProjects
+      ? categoryProjects.filter((p) => p.featured)
+      : categoryProjects;
+
+  const hiddenCount = FLAGSHIP_PROJECTS.length - FLAGSHIP_PROJECTS.filter((p) => p.featured).length;
 
   const handleCopyEmail = async () => {
     try {
@@ -286,7 +296,7 @@ export default function App() {
 
             {/* Spacious 2-Column Project Cards */}
             <div className="mt-14 grid gap-8 md:grid-cols-2">
-              {filteredProjects.map((project) => (
+              {visibleProjects.map((project) => (
                 <article
                   key={project.id}
                   onClick={() => setActiveProject(project)}
@@ -338,6 +348,28 @@ export default function App() {
                 </article>
               ))}
             </div>
+
+            {selectedCategory === 'All' && hiddenCount > 0 && (
+              <div className="mt-12 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllProjects((v) => !v)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#242E42] bg-[#0D1119] px-6 py-2.5 font-mono text-xs text-slate-300 transition hover:border-slate-400 hover:text-white"
+                >
+                  {showAllProjects ? (
+                    <>
+                      Show featured 6 projects
+                      <ChevronUp className="h-3.5 w-3.5" />
+                    </>
+                  ) : (
+                    <>
+                      Show all {FLAGSHIP_PROJECTS.length} projects (+{hiddenCount} more)
+                      <ChevronDown className="h-3.5 w-3.5" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
