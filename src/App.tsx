@@ -257,8 +257,24 @@ export default function App() {
         </section>
 
         {/* 02 / SELECTED WORK (Spacious 2-Column Grid) */}
-        <section id="projects" className="border-t border-[#171D2A] py-24 sm:py-32">
-          <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <section id="projects" className="relative overflow-hidden border-t border-[#171D2A] bg-[#080A0F] py-24 sm:py-32">
+          {/* Dimmed industrial robotic laser-welding backdrop anchored at top; fades cleanly into #080A0F */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[580px] overflow-hidden select-none"
+            aria-hidden="true"
+          >
+            <img
+              src="./images/projects-bg.jpg"
+              alt=""
+              className={`h-full w-full object-cover object-[58%_42%] saturate-[0.85] contrast-110 transition-opacity duration-700 ${
+                showAllProjects ? 'opacity-[0.15]' : 'opacity-[0.22]'
+              }`}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#080A0F]/80 via-[#080A0F]/45 to-[#080A0F]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/92 via-[#080A0F]/45 to-[#080A0F]/65" />
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10">
             <div className="max-w-2xl">
               <div className="font-mono text-xs uppercase tracking-widest text-slate-500">
                 02 / Selected Work
@@ -309,7 +325,7 @@ export default function App() {
                   tabIndex={0}
                   role="button"
                   aria-label={`View project details: ${project.title}`}
-                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#192030] bg-[#0D1119] transition duration-300 hover:border-[#2E3B56] focus:outline-none focus:ring-2 focus:ring-[#FF5722]"
+                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#192030] bg-[#0D1119]/90 backdrop-blur-[2px] transition duration-300 hover:border-[#2E3B56] focus:outline-none focus:ring-2 focus:ring-[#FF5722]"
                 >
                   {/* Clean Blueprint Visual */}
                   <div className="cad-grid-fine relative border-b border-[#161C29] bg-[#090C12] px-6 py-5">
@@ -557,10 +573,24 @@ export default function App() {
                 <div className="font-mono text-xs uppercase tracking-widest text-slate-500">
                   06 / Contact
                 </div>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Get in touch.
-                </h2>
-                <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-400">
+                <div className="mt-4 flex items-center gap-4">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[#263147] bg-[#0D1119] ring-2 ring-[#FF5722]/20">
+                    <img
+                      src="./images/avatar.jpg"
+                      alt={PROFILE.name}
+                      className="h-full w-full scale-125 object-cover object-[42%_22%]"
+                    />
+                  </div>
+                  <div>
+                    <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                      Get in touch.
+                    </h2>
+                    <div className="mt-0.5 font-mono text-xs text-slate-400">
+                      {PROFILE.name} · {PROFILE.location}
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-400">
                   If you’re hiring for a hands-on engineering leadership role or want to talk
                   robotics and automation, feel free to reach out directly.
                 </p>

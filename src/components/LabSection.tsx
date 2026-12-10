@@ -29,8 +29,25 @@ export const LabSection: React.FC = () => {
   const hasHiddenItems = LAB_PROJECTS.some((item) => !item.featured);
 
   return (
-    <section id="lab" className="border-t border-[#171D2A] bg-[#0A0D13] py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+    <section id="lab" className="relative overflow-hidden border-t border-[#171D2A] bg-[#0A0D13] py-24 sm:py-32">
+      {/* Heavily dimmed personal backdrop anchored to top of Lab; fades smoothly to transparent as section extends/expands */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] overflow-hidden select-none"
+        aria-hidden="true"
+      >
+        <img
+          src="./images/lab-bg.jpg"
+          alt=""
+          className={`h-full w-full object-cover object-[50%_22%] grayscale-[40%] contrast-110 transition-opacity duration-700 ${
+            showAllLab ? 'opacity-[0.09]' : 'opacity-[0.14]'
+          }`}
+        />
+        {/* Top, side, and bottom multi-stop dissolve into #0A0D13 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0D13]/75 via-[#0A0D13]/45 to-[#0A0D13]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0D13]/90 via-[#0A0D13]/45 to-[#0A0D13]/70" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10">
         {/* Clean Section Header */}
         <div className="max-w-2xl">
           <div className="font-mono text-xs uppercase tracking-widest text-slate-500">
@@ -71,7 +88,7 @@ export const LabSection: React.FC = () => {
             return (
               <article
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#192030] bg-[#0D1119] transition duration-300 hover:border-[#2A354D]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#192030] bg-[#0D1119]/90 backdrop-blur-[2px] transition duration-300 hover:border-[#2A354D]"
               >
                 {/* Visual Slot */}
                 <div className="cad-grid-fine relative h-36 border-b border-[#161C29] bg-[#090C12]">

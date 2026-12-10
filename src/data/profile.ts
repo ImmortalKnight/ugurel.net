@@ -5,7 +5,7 @@ export const PROFILE = {
   roleTitle: 'Mechanical Engineer · CTO & VP of Engineering',
   subheadline:
     '11+ years designing, building, and commissioning industrial robotic systems across defense, aerospace, EV battery manufacturing, and heavy industry. I started in concept CAD and grew into leading engineering teams—while staying directly involved in SolidWorks, shop-floor assembly, and on-site commissioning.',
-  email: 'oytun.ugurel@gmail.com',
+  email: 'oytun@ugurel.net',
   linkedin: 'https://www.linkedin.com/in/oytun-ugurel',
   linkedinLabel: 'linkedin.com/in/oytun-ugurel',
   location: 'Chicago / Ankara / Bursa',
