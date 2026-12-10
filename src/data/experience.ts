@@ -7,7 +7,6 @@ export interface ExperienceRole {
   duration: string;
   concurrent?: boolean;
   concurrentNote?: string;
-  level: 'executive' | 'leadership' | 'engineering';
   summary: string;
   highlights: string[];
 }
@@ -17,16 +16,15 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     id: 'cto-us',
     role: 'Chief Technology Officer',
     company: 'Intecro Robotics Inc.',
-    location: 'Chicago, IL, USA',
+    location: 'Chicago, IL',
     period: 'Oct 2024 – Oct 2025',
     duration: '1 yr',
-    level: 'executive',
     summary:
-      'Directed U.S. & global technology vision, cross-border engineering strategy, and served as primary technical authority for U.S. industrial automation deployments.',
+      'Set technical direction for U.S. operations, handled client-facing engineering architecture, and coordinated cross-border project execution.',
     highlights: [
-      'Defined short- and mid-term technical roadmaps to expand turnkey robotic systems into the U.S. market.',
-      'Led cross-border technical architecture for heavy-industrial U.S. deployments including 12-axis robotic gantry systems.',
-      'Served as first technical point of contact for U.S. clients, bridging executive leadership with hands-on mechanical and cell-level feasibility.',
+      'First technical point of contact for U.S. customers evaluating custom robotic cells and gantry systems.',
+      'Led architecture and engineering coordination between Chicago and Ankara for U.S. deployments, including a 12-axis gantry welding line.',
+      'Built practical short-term technical roadmaps to support U.S. industrial automation projects.',
     ],
   },
   {
@@ -37,14 +35,13 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     period: 'Apr 2022 – Jan 2025',
     duration: '2 yrs 10 mos',
     concurrent: true,
-    concurrentNote: 'Concurrent Intecro Group leadership alongside VP of Engineering',
-    level: 'executive',
+    concurrentNote: 'Concurrent group role alongside VP of Engineering',
     summary:
-      'Directed mechanical and electrical hardware engineering for EV battery production lines and e-mobility charging infrastructure from prototype to mass rollout.',
+      'Led mechanical and electrical engineering teams building EV battery assembly lines and e-mobility charging hardware.',
     highlights: [
-      'Led prototype-to-mass-production automated battery module and pack lines at the Siro Battery Technology Center (Togg ecosystem).',
-      'Built multidisciplinary mechanical & electrical hardware workflows for specialized e-mobility infrastructure and automated charging systems.',
-      'Stayed hands-on across fixture design, shop-floor build validation, and production commissioning.',
+      'Took automated battery module and pack lines at Siro Energy (Togg campus) from prototype setups into mass production.',
+      'Directed hardware development for specialized e-mobility infrastructure and automated charging systems.',
+      'Stayed involved in fixture reviews, assembly debugging, and line commissioning.',
     ],
   },
   {
@@ -54,13 +51,12 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     location: 'Ankara, Türkiye',
     period: 'Sep 2019 – Dec 2024',
     duration: '5 yrs 4 mos',
-    level: 'executive',
     summary:
-      'Led multi-disciplinary mechanical, electrical, and robotics engineering departments executing high-complexity turnkey systems across Defense, Aerospace, Rail, and Heavy Industry.',
+      'Managed mechanical, electrical, and robotics engineering teams delivering custom automation lines across defense, aerospace, rail, and heavy industry.',
     highlights: [
-      'Standardized design-to-delivery engineering workflows (CAD → DFM → Assembly → Commissioning), boosting throughput and quality consistency.',
-      'Directed flagship turnkey deliveries including 35mm AHEAD ordnance lines, Roketsan coating & WAAM cells, TAI GÖKBEY composite winding, and TÜRASAŞ 120m wagon welding.',
-      'Guided R&D productization for MetalG R2020 6-axis industrial robot prototypes and Robital standardized external axes/positioners.',
+      'Standardized CAD-to-commissioning workflows across departments to cut rework and improve delivery consistency.',
+      'Led engineering and worked hands-on across 35mm AHEAD ordnance lines, Roketsan coating & WAAM cells, TAI GÖKBEY composite winding, and the TÜRASAŞ 120m wagon line.',
+      'Contributed to R&D productization for the MetalG R2020 6-axis robot prototype and Robital positioner lineup.',
     ],
   },
   {
@@ -70,12 +66,11 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     location: 'Ankara, Türkiye',
     period: 'Feb 2017 – Sep 2019',
     duration: '2 yrs 8 mos',
-    level: 'leadership',
     summary:
-      'Oversaw end-to-end lifecycle execution, budgets, resource scheduling, and on-site delivery milestones for turnkey robotic manufacturing lines.',
+      'Managed schedules, budgets, resource planning, and technical delivery across concurrent robotic cell and turnkey line contracts.',
     highlights: [
-      'Managed cross-functional engineering teams and client integration across multiple concurrent defense and industrial automation contracts.',
-      'Balanced technical scope, fabrication schedules, and shop-floor assembly readiness to protect margins and strict delivery milestones.',
+      'Coordinated engineering, fabrication, and customer integration across defense and heavy industrial projects.',
+      'Kept shop-floor build schedules, supplier lead times, and field commissioning aligned with contract milestones.',
     ],
   },
   {
@@ -85,12 +80,11 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     location: 'Ankara, Türkiye',
     period: 'May 2015 – Feb 2017',
     duration: '1 yr 10 mos',
-    level: 'leadership',
     summary:
-      'Coordinated engineering, fabrication, assembly, and field commissioning of custom robotic cells as primary technical liaison between clients and engineering teams.',
+      'Ran custom robotic cell projects from kickoff through installation, acting as main technical contact between clients and engineering teams.',
     highlights: [
-      'Delivered custom robotic welding and automation systems on schedule and within budget.',
-      'Worked directly on-site during installation, debugging, and customer factory acceptance tests.',
+      'Coordinated design, build, and on-site commissioning of custom industrial robotic systems.',
+      'Spent time directly on customer floors troubleshooting mechanical and integration issues during FAT/SAT.',
     ],
   },
   {
@@ -100,47 +94,46 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     location: 'Ankara, Türkiye',
     period: 'Nov 2014 – May 2015',
     duration: '7 mos',
-    level: 'engineering',
     summary:
-      'Engineered initial 3D structural layouts, kinematic cell configurations, and robotic tooling concepts to validate mechanical feasibility and spatial constraints.',
+      'Built initial 3D cell layouts, kinematic configurations, and robotic tooling concepts to validate mechanical feasibility.',
     highlights: [
-      'Built 3D CAD concept models and reach/cycle-time studies in SolidWorks and simulation environments.',
-      'Translated raw customer manufacturing requirements into buildable robotic cell architectures.',
+      'Modeled structural concepts, reach studies, and spatial constraints in SolidWorks and simulation software.',
+      'Translated customer part drawings and cycle requirements into workable robotic cell proposals.',
     ],
   },
 ];
 
 export const TECHNICAL_STACK = {
   engineering: [
-    { name: 'SolidWorks', tag: 'Preferred' },
-    { name: 'Siemens NX', tag: 'CAD' },
-    { name: 'CATIA', tag: 'CAD' },
-    { name: 'AutoCAD', tag: '2D / Layouts' },
-    { name: 'Visual Components', tag: 'Simulation' },
-    { name: 'Robot OLP Software', tag: 'Offline Prog' },
-    { name: 'MS Visual Studio', tag: 'Dev' },
-    { name: 'Adobe Creative Suite', tag: 'Docs / Visuals' },
+    { name: 'SolidWorks', note: 'Preferred' },
+    { name: 'Siemens NX', note: 'CAD' },
+    { name: 'CATIA', note: 'CAD' },
+    { name: 'AutoCAD', note: '2D Layouts' },
+    { name: 'Visual Components', note: 'Simulation' },
+    { name: 'Robot OLP', note: 'Offline Prog.' },
+    { name: 'MS Visual Studio', note: 'Dev' },
+    { name: 'Adobe Creative Suite', note: 'Visuals' },
   ],
   coreCompetencies: [
-    'Cross-Discipline Team Leadership',
+    'Cross-Discipline Engineering Leadership',
     'Mechanical & Tooling Design (DFM)',
-    'Factory / Cell Configuration & Simulation',
+    'Factory / Cell Layout & Simulation',
     '6-Axis to 12-Axis Kinematics & Gantries',
-    'Robot / Cobot System Integration',
-    'Turnkey FAT / SAT & Commissioning',
+    'Robot & Cobot System Integration',
+    'Shop-Floor Assembly & On-Site Commissioning',
   ],
   education: [
     {
       institution: 'Bilkent University',
-      degree: 'B.S., Mechanical Engineering',
+      degree: 'B.S. Mechanical Engineering',
       period: '2009 – 2013',
-      location: 'Ankara, Türkiye',
+      location: 'Ankara',
     },
     {
       institution: 'TED Ankara College',
-      degree: 'International Baccalaureate (IB) Programme',
+      degree: 'International Baccalaureate (IB)',
       period: '2005 – 2009',
-      location: 'Ankara, Türkiye',
+      location: 'Ankara',
     },
   ],
   languages: [
@@ -152,26 +145,26 @@ export const TECHNICAL_STACK = {
     {
       role: 'R&D Engineering Intern',
       org: 'TUSAŞ Engine Industries (TEI)',
-      period: 'Jun – Jul 2012',
-      detail: 'Aerospace engine component stress analysis, structural testing, and experimental validation.',
+      period: '2012',
+      detail: 'Aerospace engine component stress analysis and structural testing.',
     },
     {
       role: 'Production Engineering Intern',
       org: 'FNSS Defense Systems',
-      period: 'Aug – Sep 2011',
-      detail: 'Armored vehicle mechanical component design, tooling layouts, and assembly line optimization.',
+      period: '2011',
+      detail: 'Armored vehicle component design, tooling layouts, and assembly line studies.',
     },
     {
       role: 'President & Founding Member',
       org: 'Bilkent Society of Mechanical Engineering',
       period: '2010 – 2013',
-      detail: 'Co-founded the university’s flagship ME society; led technical workshops and industry partnerships.',
+      detail: 'Co-founded the ME student society; organized workshops and industry talks.',
     },
     {
-      role: 'Director of Information Technologies',
+      role: 'Director of IT',
       org: 'Model United Nations Turkey',
       period: '2011 – 2014',
-      detail: 'Managed web infrastructure, servers, and IT logistics for major multi-day national conferences.',
+      detail: 'Managed conference web infrastructure, servers, and IT operations.',
     },
   ],
 };

@@ -1,15 +1,15 @@
 /**
- * PERSONAL WORKSHOP / "THE LAB" DATA
- * ----------------------------------
- * Add new hobby, maker, coding, or homelab builds here.
- * To attach a real photo later, drop the image into `public/lab/` and set `image: './lab/my-build.jpg'`.
+ * WORKSHOP & SIDE PROJECTS ("THE LAB")
+ * ------------------------------------
+ * Add new hobby builds here.
+ * To add a photo later, place the file in `public/lab/` and set `image: './lab/filename.jpg'`.
  */
 
 export type LabCategory =
   | 'All'
-  | 'Fabrication & CAD'
+  | 'Fabrication'
   | 'Automation & Code'
-  | 'Homelab & Networking'
+  | 'Networking & Homelab'
   | 'Electronics';
 
 export interface LabProject {
@@ -17,7 +17,6 @@ export interface LabProject {
   tag: string;
   title: string;
   category: Exclude<LabCategory, 'All'>;
-  status: 'Active Bench' | 'Ongoing' | 'Iterative';
   summary: string;
   details: string;
   stack: string[];
@@ -31,54 +30,50 @@ export interface LabProject {
 export const LAB_PROJECTS: LabProject[] = [
   {
     id: 'cad-3d-printing',
-    tag: 'LAB-01',
-    title: 'Functional 3D Printing & Shop Fixtures',
-    category: 'Fabrication & CAD',
-    status: 'Active Bench',
+    tag: '01',
+    title: '3D Printing & Custom Mechanical Parts',
+    category: 'Fabrication',
     summary:
-      'Designing and printing precision mechanical brackets, alignment jigs, enclosures, and replacement parts directly from SolidWorks.',
+      'Modeling and printing functional brackets, jigs, enclosures, and replacement parts straight from SolidWorks.',
     details:
-      'Bridging industrial DFM habits with rapid desktop iteration—evaluating print orientation, threaded-insert strength, and tight clearance fits for practical workshop and cycling/hardware builds.',
-    stack: ['SolidWorks', 'FDM Prototyping', 'Machining', 'Tolerance Tuning'],
+      'Mostly practical parts rather than trinkets—tuning print orientation, clearances, and heat-set inserts for workshop tools, PC hardware, and cycling gear.',
+    stack: ['SolidWorks', 'FDM 3D Printing', 'Machining'],
     schematicKind: 'fdm',
   },
   {
     id: 'home-automation-python',
-    tag: 'LAB-02',
-    title: 'Home Automation & Python Utility Scripts',
+    tag: '02',
+    title: 'Home Automation & Small Python Scripts',
     category: 'Automation & Code',
-    status: 'Ongoing',
     summary:
-      'Local-first smart home routines, telemetry logging, and small Python automation scripts built to eliminate repetitive daily friction.',
+      'Local home automation setups and small Python utilities written to automate annoying manual tasks.',
     details:
-      'Applying industrial PLC/interlock thinking at home—combining reliable local state machines, sensor triggers, and lightweight Python tooling without cloud lock-in.',
-    stack: ['Python', 'Home Automation', 'Local Telemetry', 'Scripting'],
+      'Keeping things local and predictable—combining sensors, simple state logic, and lightweight Python scripts without relying on fragile cloud services.',
+    stack: ['Python', 'Home Automation', 'Scripting'],
     schematicKind: 'home-auto',
   },
   {
     id: 'mikrotik-homelab',
-    tag: 'LAB-03',
+    tag: '03',
     title: 'MikroTik Networking & Self-Hosted Homelab',
-    category: 'Homelab & Networking',
-    status: 'Active Bench',
+    category: 'Networking & Homelab',
     summary:
-      'Segmented home network architecture on MikroTik RouterOS paired with Linux & Docker self-hosted services and custom PC hardware.',
+      'Home network running on MikroTik RouterOS alongside Linux/Docker services and custom-built PC hardware.',
     details:
-      'Hands-on infrastructure experimentation covering VLAN segmentation, firewall policies, WireGuard VPN access, Dockerized self-hosting, and hardware troubleshooting.',
+      'VLAN segmentation, firewall rules, VPN access, self-hosted tools in Docker, and tinkering with PC builds and cooling.',
     stack: ['MikroTik RouterOS', 'Linux', 'Docker', 'PC Hardware'],
     schematicKind: 'homelab',
   },
   {
     id: 'hobby-electronics-machining',
-    tag: 'LAB-04',
-    title: 'Hobby Electronics, Sensors & Manual Machining',
+    tag: '04',
+    title: 'Hobby Electronics & Benchtop Machining',
     category: 'Electronics',
-    status: 'Iterative',
     summary:
-      'Tinkering with microcontrollers, sensors, actuators, and benchtop machining—keeping direct mechanical and electrical intuition sharp.',
+      'Wiring up small microcontroller/sensor experiments and making simple metal parts on manual machines.',
     details:
-      'Whether wiring a quick sensor rig, diagnosing a board, or turning metal parts on a manual machine, staying close to physical hardware keeps engineering judgment grounded.',
-    stack: ['Hobby Electronics', 'Machining', 'Prototyping', 'Diagnostics'],
+      'Hands-on bench work—soldering, diagnosing boards, testing actuators, and turning/milling small brackets when plastic is not enough.',
+    stack: ['Hobby Electronics', 'Machining', 'Prototyping'],
     schematicKind: 'electronics',
   },
 ];

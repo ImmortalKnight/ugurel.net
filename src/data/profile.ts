@@ -1,41 +1,36 @@
 export const PROFILE = {
   name: 'Oytun Uğurel',
   brandMark: 'OYTUN UĞUREL',
-  brandSub: 'ROBOTICS // ENG',
-  headline: 'Industrial Robotics Leader Who Still Builds on the Shop Floor.',
-  roleTitle: 'CTO & VP of Engineering — Industrial Robotics & Automation',
+  brandSub: 'MECHANICAL & ROBOTICS',
+  roleTitle: 'Mechanical Engineer · CTO & VP of Engineering',
   subheadline:
-    'Mechanical Engineer with 11+ years taking turnkey robotic systems from blank-sheet SolidWorks concepts through DFM, shop-floor assembly, and on-site commissioning across Defense, Aerospace, E-Mobility, and Heavy Industry.',
+    '11+ years designing, building, and commissioning industrial robotic systems across defense, aerospace, EV battery manufacturing, and heavy industry. I started in concept CAD and grew into leading engineering teams—while staying directly involved in SolidWorks, shop-floor assembly, and on-site commissioning.',
   email: 'oytun.ugurel@gmail.com',
   linkedin: 'https://www.linkedin.com/in/oytun-ugurel',
   linkedinLabel: 'linkedin.com/in/oytun-ugurel',
-  location: 'US & EMEA Operations',
+  location: 'Chicago / Ankara / Bursa',
   availability:
-    'Open to U.S. & global engineering leadership roles • Valid B1/B2 visa holder (available for on-site interviews) • EST-compatible hours',
+    'Open to engineering leadership roles in the U.S. & globally · Valid B1/B2 visa (available for on-site interviews) · EST-compatible hours',
   metrics: [
     {
-      value: '11+',
-      unit: 'YEARS',
-      label: 'Industrial Robotics',
-      detail: 'Concept Designer → VP → CTO',
+      value: '11+ yrs',
+      label: 'Industrial robotics & automation',
+      detail: 'Concept Designer → PM → VP → CTO',
     },
     {
-      value: '6+',
-      unit: 'SECTORS',
-      label: 'Mission-Critical Domains',
-      detail: 'Defense, Aerospace, EV, Rail, Energy',
+      value: '6 sectors',
+      label: 'Defense, aerospace, EV, rail, energy',
+      detail: 'Custom cells & turnkey lines',
     },
     {
-      value: '120m',
-      unit: 'MAX SPAN',
-      label: 'Turnkey Line Scale',
+      value: '120 m',
+      label: 'Largest automated welding span',
       detail: 'Multi-robot & 12-axis gantries',
     },
     {
-      value: 'FULL',
-      unit: 'LIFECYCLE',
-      label: 'Hands-On Ownership',
-      detail: 'CAD → DFM → Build → Commission',
+      value: 'End-to-end',
+      label: 'Hands-on across every stage',
+      detail: 'CAD · DFM · Assembly · Commissioning',
     },
   ],
 };
@@ -43,42 +38,37 @@ export const PROFILE = {
 export interface LifecycleStage {
   step: string;
   title: string;
-  subtitle: string;
   description: string;
-  tools: string[];
+  tools: string;
 }
 
 export const LIFECYCLE_STAGES: LifecycleStage[] = [
   {
     step: '01',
-    title: 'Concept & CAD Design',
-    subtitle: 'ARCHITECTURE & KINEMATICS',
+    title: 'Design & Simulation',
     description:
-      'Translating complex manufacturing requirements into 3D mechanical layouts, custom tooling, reach/cycle simulations, and kinematic cell architecture.',
-    tools: ['SolidWorks', 'Siemens NX', 'Visual Components', 'Robot OLP'],
+      'Turning rough manufacturing requirements into 3D mechanical layouts, tooling concepts, reach studies, and kinematic simulations.',
+    tools: 'SolidWorks · Siemens NX · Visual Components · Robot OLP',
   },
   {
     step: '02',
     title: 'Manufacturing & DFM',
-    subtitle: 'BUILDABILITY & TOLERANCES',
     description:
-      'Working directly with machine shops and fabrication teams on weldment distortion, GD&T tolerances, component sourcing, and cost-effective buildability.',
-    tools: ['GD&T / DFM', 'Heavy Weldments', 'Precision Machining', 'BOM Control'],
+      'Working through machining tolerances, weldment distortion, and assembly clearances directly with fabricators and machine shops.',
+    tools: 'GD&T · Heavy Weldments · Precision Machining · BOMs',
   },
   {
     step: '03',
-    title: 'Shop-Floor Assembly',
-    subtitle: 'MECHANICAL & ROBOT INTEGRATION',
+    title: 'Mechanical Assembly',
     description:
-      'Standing beside mechanical and electrical engineers during mechanical assembly, alignment of external axes/positioners, and cell safety integration.',
-    tools: ['6–12 Axis Cells', 'Positioners', 'End-of-Arm Tooling', 'Safety PLC'],
+      'Working alongside mechanical and electrical engineers on the shop floor during cell build, external-axis alignment, and safety integration.',
+    tools: '6–12 Axis Cells · Positioners · EOAT · Safety PLCs',
   },
   {
     step: '04',
     title: 'On-Site Commissioning',
-    subtitle: 'DEBUGGING & TURNKEY HANDOVER',
     description:
-      'Leading factory acceptance tests (FAT), on-site installation, seam/path tuning, cycle-time optimization, and production ramp-up handover.',
-    tools: ['FAT / SAT', 'Cycle Tuning', 'Process Validation', 'Production Ramp'],
+      'Running factory acceptance tests, troubleshooting on the customer floor, dialing in paths and cycle times, and handing over working lines.',
+    tools: 'FAT / SAT · Path & Seam Tuning · Production Handover',
   },
 ];

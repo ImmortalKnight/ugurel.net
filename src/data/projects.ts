@@ -16,7 +16,6 @@ export type SchematicId =
 export interface PublicReference {
   label: string;
   url: string;
-  note?: string;
 }
 
 export interface FlagshipProject {
@@ -25,15 +24,14 @@ export interface FlagshipProject {
   title: string;
   shortTitle: string;
   category: Exclude<ProjectCategory, 'All'>;
-  badge: string;
-  badgeTone: 'nda' | 'public' | 'video';
+  statusTag: string;
   clientLabel: string;
   keySpec: string;
   summary: string;
   schematic: SchematicId;
   lifecycleTags: ('Design' | 'DFM' | 'Assembly' | 'Commissioning')[];
   specs: { label: string; value: string }[];
-  leadershipAndHandsOn: string;
+  myRole: string;
   challenge: string;
   approach: string;
   youtubeEmbed?: {
@@ -47,238 +45,223 @@ export interface FlagshipProject {
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'ordnance-coating',
-    code: 'SYS-01',
+    code: '01',
     title: '35mm AHEAD Ordnance Lines & High-Speed Heat-Shield Coating',
     shortTitle: '35mm AHEAD Ordnance & Thermal Coating',
     category: 'Defense & Aerospace',
-    badge: 'DEFENSE • NDA SANITIZED',
-    badgeTone: 'nda',
-    clientLabel: 'Defense Programs & Roketsan',
-    keySpec: '20mm–155mm // EX-PROOF',
+    statusTag: 'NDA Sanitized',
+    clientLabel: 'Military Programs & Roketsan',
+    keySpec: '20mm–155mm · Ex-Proof',
     summary:
-      'Turnkey robotic ammunition production lines (35mm AHEAD & small/medium calibers) alongside robotic thermal-barrier coating cells for high-speed ordnance.',
+      'Automated production lines for 35mm AHEAD and smaller-caliber ammunition, plus robotic heat-shield coating cells for high-speed ordnance.',
     schematic: 'ordnance',
     lifecycleTags: ['Design', 'DFM', 'Assembly', 'Commissioning'],
     specs: [
-      { label: 'Caliber Scope', value: 'Small / Medium & 35mm AHEAD' },
-      { label: 'Compliance', value: 'Zero-Spark / Energetic Safety' },
-      { label: 'Process', value: 'Robotic Handling & Thermal Coating' },
-      { label: 'Validation', value: 'Full OLP Simulation → On-Site SAT' },
+      { label: 'Scope', value: '35mm AHEAD & small/medium calibers' },
+      { label: 'Environment', value: 'Zero-spark / explosion-proof' },
+      { label: 'Process', value: 'Handling, indexing & thermal coating' },
+      { label: 'Validation', value: 'OLP simulation → on-site SAT' },
     ],
-    leadershipAndHandsOn:
-      'Led cross-functional mechanical, electrical, and robotics teams while staying hands-on across mechanical fixture design, shop-floor build reviews, and commissioning of turnkey ordnance production and Roketsan high-speed heat-shield coating systems.',
+    myRole:
+      'Led engineering teams and worked directly in fixture design, fabrication reviews, shop-floor build, and commissioning across military ordnance lines and Roketsan heat-shield coating cells.',
     challenge:
-      'Energetic and high-explosive manufacturing environments require strict zero-spark safety compliance, tight ballistic dimensional tolerances, and deterministic repeatability. Thermal barrier coating on aerodynamic profiles demands tightly controlled, uniform layer thickness across complex geometries.',
+      'Energetic manufacturing leaves no margin for spark risk, mechanical drift, or inconsistent repeatability. On high-speed ordnance bodies, heat-shield coating also has to stay uniform over contoured surfaces.',
     approach:
-      'Engineered explosion-proof robotic cells, custom precision indexing fixtures, and synchronized multi-axis coating trajectories verified via offline programming (OLP) and kinematic simulation before floor integration and commissioning.',
+      'Built explosion-proof robotic cells with custom precision indexing fixtures and synchronized multi-axis spray paths, checking clearances and cycle timing in offline simulation before floor installation.',
     references: [
       {
-        label: 'Intecro Defence & Aerospace Portal',
+        label: 'Intecro Defence & Aerospace',
         url: 'https://intecrodefenceaerospace.com/',
-        note: 'Public overview of 35mm air-defense ordnance & rocket coating systems',
       },
       {
-        label: 'Intecro Master Catalog Hub',
+        label: 'Intecro Public Catalogs',
         url: 'https://www.intecro.com.tr/marka/kataloglar/',
-        note: 'Official Defence & Aerospace digital catalogs',
       },
     ],
   },
   {
     id: 'composite-waam',
-    code: 'SYS-02',
-    title: 'Aerospace 9-Axis Composite Winding (TAI GÖKBEY) & Robotic WAAM',
+    code: '02',
+    title: '9-Axis Composite Winding (TAI GÖKBEY) & Experimental WAAM',
     shortTitle: 'TAI GÖKBEY Composite Winding & WAAM',
     category: 'Defense & Aerospace',
-    badge: 'AEROSPACE • PUBLIC REF',
-    badgeTone: 'public',
+    statusTag: 'Public Reference',
     clientLabel: 'TUSAŞ (TAI) & Roketsan',
-    keySpec: '9-AXIS FORCE-CTRL // WAAM',
+    keySpec: '9-Axis Force Control · WAAM',
     summary:
-      'Domestic 9-axis tension- and force-controlled robotic composite filament winding for GÖKBEY helicopter rotor couplings, plus experimental welding & WAAM R&D cells.',
+      'Robotic fiber filament winding for GÖKBEY helicopter rotor couplings, alongside experimental robotic welding and Wire Arc Additive Manufacturing (WAAM) systems.',
     schematic: 'composite-waam',
     lifecycleTags: ['Design', 'DFM', 'Assembly', 'Commissioning'],
     specs: [
-      { label: 'Kinematics', value: '9-Axis Synchronized Winding' },
-      { label: 'Control Mode', value: 'Closed-Loop Tension & Force' },
-      { label: 'Additive R&D', value: 'Robotic WAAM & Experimental Welding' },
-      { label: 'Aerospace Part', value: 'Rotor Head Tension Links / Couplings' },
+      { label: 'Kinematics', value: '9-axis synchronized winding' },
+      { label: 'Control', value: 'Tension & force-controlled fiber feed' },
+      { label: 'Additive R&D', value: 'Robotic WAAM & experimental welding' },
+      { label: 'Component', value: 'Helicopter blade / rotor couplings' },
     ],
-    leadershipAndHandsOn:
-      'Directed and personally contributed to mechanical design, custom end-effector development, integration, and test commissioning for TAI GÖKBEY helicopter blade coupling winding systems alongside Roketsan experimental welding and WAAM R&D cells.',
+    myRole:
+      'Led mechanical design and integration while working hands-on on custom winding hardware, cell assembly, and testing for both the TAI composite winding line and Roketsan WAAM R&D systems.',
     challenge:
-      'Winding continuous composite fibers onto non-cylindrical flight-critical helicopter mandrels requires exact closed-loop fiber tension and synchronized 6-axis + external-axis kinematics. Robotic WAAM demands tightly controlled thermal input and multi-pass path precision to manage metallurgical distortion.',
+      'Winding continuous composite fiber onto non-cylindrical helicopter mandrels requires steady fiber tension synchronized with 6-axis + rotary motion. WAAM cells bring their own problem: managing heat buildup and distortion over multi-pass builds.',
     approach:
-      'Integrated high-accuracy multi-axis robotic manipulators with custom tension-controlled winding heads and advanced arc-welding power sources, using SolidWorks and Visual Components OLP to verify collision-free trajectories and repeatable process parameters.',
+      'Paired multi-axis robots with custom tension-controlled winding heads and arc-welding power sources, using SolidWorks and Visual Components to verify collision-free toolpaths before running test parts.',
     references: [
       {
-        label: 'GÖKBEY Robotic Composite Technology (Intecro)',
+        label: 'GÖKBEY Composite Winding Case (Intecro)',
         url: 'https://intecro.com.tr/tr/islerimiz_detay/in-the-production-of-domestic-helicopter-gokbey-robotic-based-domestic-composite-technology/',
-        note: 'Official project case on TUSAŞ GÖKBEY composite winding',
       },
       {
-        label: 'Intecro Defence & WAAM Catalog Hub',
+        label: 'Intecro & MetalWorm Catalogs',
         url: 'https://www.intecro.com.tr/marka/kataloglar/',
-        note: 'Includes MetalWorm WAAM & Defence catalogs',
       },
     ],
   },
   {
     id: 'ev-battery',
-    code: 'SYS-03',
-    title: 'Automated EV Battery Module & Pack Production Lines (Siro / Togg)',
-    shortTitle: 'Siro / Togg EV Battery Production Lines',
+    code: '03',
+    title: 'EV Battery Module & Pack Production Lines (Siro / Togg)',
+    shortTitle: 'Siro / Togg EV Battery Lines',
     category: 'E-Mobility',
-    badge: 'E-MOBILITY • VIDEO',
-    badgeTone: 'video',
+    statusTag: 'Video Reference',
     clientLabel: 'Siro Energy (Togg Technology Campus)',
-    keySpec: 'PROTOTYPE → MASS PROD',
+    keySpec: 'Prototype → Mass Production',
     summary:
-      'Led engineering as Head of Engineering at Intecro Emobility from initial prototype validation through automated mass-production battery module and pack lines.',
+      'Prototype lines and automated battery module and pack assembly systems built while serving as Head of Engineering at Intecro Emobility.',
     schematic: 'ev-battery',
     lifecycleTags: ['Design', 'DFM', 'Assembly', 'Commissioning'],
     specs: [
-      { label: 'Role', value: 'Head of Engineering (Intecro Emobility)' },
-      { label: 'Scope', value: 'Battery Module & Pack Assembly Lines' },
-      { label: 'Lifecycle', value: 'Prototype Validation → Full Rollout' },
-      { label: 'Facility', value: 'Siro Battery Technology Center (Gemlik)' },
+      { label: 'Role', value: 'Head of Engineering, Intecro Emobility' },
+      { label: 'Scope', value: 'Battery module & pack assembly' },
+      { label: 'Phase', value: 'Prototype validation → mass production' },
+      { label: 'Site', value: 'Siro Battery Technology Center' },
     ],
-    leadershipAndHandsOn:
-      'As Head of Engineering at Intecro Emobility, directed mechanical and electrical hardware teams while staying hands-on from early prototype tooling and DFM through shop-floor integration and commissioning of automated module and pack lines.',
+    myRole:
+      'Directed mechanical and electrical hardware teams from early prototype fixtures through full-scale automated battery module and pack lines, staying involved in design reviews, assembly, and line bring-up.',
     challenge:
-      'High-voltage EV battery assembly combines stringent thermal and electrical safety interlocks, heavy pack payloads, high-throughput takt times, and micron-to-millimeter mechanical alignment tolerances across multi-station production lines.',
+      'EV battery lines combine heavy pack handling, tight mechanical tolerances, high-voltage safety interlocks, and strict takt-time requirements—all while product designs are still evolving from prototype to production.',
     approach:
-      'Architected modular, scalable assembly stations combining multi-axis industrial robots, precision conveyance, automated joining, and end-of-line quality verification—creating a clean bridge from prototype R&D into high-volume manufacturing.',
+      'Laid out modular stations combining industrial robots, conveyance, automated joining, and end-of-line checks so prototype learnings could carry straight into mass-production hardware.',
     youtubeEmbed: {
       videoId: 'LYWWL3aex0g',
-      title: 'Intecro Electromobility — Siro Battery Module & Pack Production',
-      caption: 'Official Intecro Electromobility video featuring the Siro Battery Technology Center lines.',
+      title: 'Intecro Electromobility — Siro Battery Lines',
+      caption: 'Official Intecro Electromobility video from the Siro Battery Technology Center.',
     },
     references: [
       {
-        label: 'Anadolu Agency — English Press Coverage',
+        label: 'Anadolu Agency Coverage (EN)',
         url: 'https://www.aa.com.tr/en/turkiye/turkiye-uses-next-gen-industrial-robots-in-defense-production/3659766',
-        note: 'Highlights Intecro’s role establishing Siro’s battery lines',
       },
       {
-        label: 'Intecro Electromobility Video (YouTube)',
+        label: 'Watch on YouTube',
         url: 'https://www.youtube.com/watch?v=LYWWL3aex0g',
       },
     ],
   },
   {
     id: 'wagon-120m',
-    code: 'SYS-04',
-    title: '120-Meter Multi-Robot Aluminum Wagon Welding Line (TÜRASAŞ)',
+    code: '04',
+    title: '120-Meter Aluminum Wagon Welding Line (TÜRASAŞ)',
     shortTitle: '120m Aluminum Wagon Welding Line',
     category: 'Heavy Industry',
-    badge: 'RAIL / HEAVY • VIDEO',
-    badgeTone: 'video',
-    clientLabel: 'TÜRASAŞ (Railcar Manufacturing)',
-    keySpec: '120M SPAN // MULTI-ROBOT',
+    statusTag: 'Video Reference',
+    clientLabel: 'TÜRASAŞ',
+    keySpec: '120m Span · Multi-Robot Gantry',
     summary:
-      'Massive 120-meter automated multi-robot gantry welding system engineered for full-length aluminum railway wagon bodies, side panels, and roof assemblies.',
+      'A 120-meter automated multi-robot gantry welding system for full-length aluminum railway wagon bodies, side panels, and roofs.',
     schematic: 'wagon-120m',
     lifecycleTags: ['Design', 'DFM', 'Assembly', 'Commissioning'],
     specs: [
-      { label: 'Line Length', value: '120 Meters (Full Railcar Span)' },
-      { label: 'Material', value: 'Structural Aluminum Extrusions' },
-      { label: 'Architecture', value: 'Multi-Robot Synchronized Gantries' },
-      { label: 'Sensing', value: 'Real-Time Seam Tracking & Control' },
+      { label: 'Length', value: '120 meters (full wagon span)' },
+      { label: 'Material', value: 'Aluminum extrusions' },
+      { label: 'Layout', value: 'Multi-robot overhead gantries' },
+      { label: 'Tracking', value: 'Real-time seam tracking' },
     ],
-    leadershipAndHandsOn:
-      'Oversaw overall system architecture while directly participating in mechanical design reviews, heavy fabrication coordination, mechanical assembly, and on-site commissioning of the 120-meter aluminum railcar welding line.',
+    myRole:
+      'Oversaw the mechanical and cell architecture and worked alongside the team through structural design, fabrication coordination, mechanical assembly, and on-site commissioning.',
     challenge:
-      'Welding full-length aluminum railcar extrusions across a 120-meter footprint introduces substantial thermal expansion, structural deflection, datum alignment drift, and multi-robot collision/synchronization complexity.',
+      'Welding aluminum extrusions across a 120-meter span magnifies thermal expansion, rail deflection, datum alignment error, and multi-robot coordination issues.',
     approach:
-      'Engineered heavy-duty precision linear tracks and overhead gantry kinematics integrated with adaptive seam-tracking sensors and specialized aluminum welding processes to sustain consistent penetration and dimensional accuracy end to end.',
+      'Used heavy linear tracks and synchronized overhead gantries paired with seam-tracking sensors and aluminum welding procedures to keep weld penetration and geometry consistent over the full length.',
     youtubeEmbed: {
       videoId: '6y97DXiZ7IU',
-      title: 'Intecro Robotic Welding — Rail Systems & Wagon Industry Reference',
-      caption: 'Public Intecro Rail & Wagon robotic welding showcase illustrating comparable gantry and railcar welding architecture.',
+      title: 'Intecro Rail & Wagon Robotic Welding Reference',
+      caption: 'Public Intecro rail and wagon robotic welding video showing comparable gantry welding architecture.',
     },
     references: [
       {
-        label: 'Intecro Wagon & Rail Systems Page',
+        label: 'Intecro Wagon & Rail Systems',
         url: 'https://intecro.com.tr/tr/wagon-industry-and-rail-systems/',
-        note: 'Public overview of large-span aluminum & steel railcar lines',
       },
       {
-        label: 'Intecro Rail Robotic Welding (YouTube)',
+        label: 'Watch on YouTube',
         url: 'https://www.youtube.com/watch?v=6y97DXiZ7IU',
       },
     ],
   },
   {
     id: 'gantry-12axis',
-    code: 'SYS-05',
-    title: '12-Axis Coordinated Robotic Gantry System (U.S. Energy Sector)',
-    shortTitle: '12-Axis Overhead Gantry (U.S. Deployment)',
+    code: '05',
+    title: '12-Axis Robotic Gantry Welding System (U.S. Energy Sector)',
+    shortTitle: '12-Axis Gantry Welding System (U.S.)',
     category: 'Heavy Industry',
-    badge: 'U.S. DEPLOYMENT • NDA',
-    badgeTone: 'nda',
-    clientLabel: 'Major U.S. Energy & Heavy Industrial Manufacturer (NDA)',
-    keySpec: '12-AXIS // U.S. STANDARDS',
+    statusTag: 'NDA Sanitized',
+    clientLabel: 'U.S. Energy & Heavy Industrial Client (NDA)',
+    keySpec: '12-Axis Coordinated Gantry',
     summary:
-      'Custom 12-axis coordinated overhead robotic gantry welding system engineered for heavy structural energy-sector fabrication and deployed in the United States.',
+      'Custom 12-axis coordinated overhead robotic gantry welding system engineered for heavy structural energy-sector fabrication in the United States.',
     schematic: 'gantry-12axis',
     lifecycleTags: ['Design', 'DFM', 'Assembly', 'Commissioning'],
     specs: [
-      { label: 'Kinematics', value: '12-Axis Coordinated Overhead Gantry' },
-      { label: 'Deployment', value: 'United States Industrial Facility' },
-      { label: 'Application', value: 'Heavy Thick-Plate Structural Welding' },
-      { label: 'Disclosure', value: 'Client Anonymized (NDA Compliant)' },
+      { label: 'Kinematics', value: '12 synchronized axes' },
+      { label: 'Location', value: 'United States deployment' },
+      { label: 'Application', value: 'Heavy thick-plate structural welding' },
+      { label: 'Client', value: 'Anonymized (NDA)' },
     ],
-    leadershipAndHandsOn:
-      'Led technical architecture, cross-border U.S./EMEA engineering coordination, and hands-on mechanical and kinematic validation from gantry design through integration and U.S. deployment strategy.',
+    myRole:
+      'Led technical architecture and cross-border engineering coordination between Turkey and the U.S., staying involved in gantry mechanics, kinematic simulation, and deployment planning.',
     challenge:
-      'Coordinating 12 synchronized axes across massive, thick-walled heavy-industrial weldments while satisfying strict U.S. industrial safety, metallurgical quality, and uptime expectations.',
+      'Keeping 12 synchronized axes accurate over large, thick-walled weldments while meeting U.S. industrial safety and weld quality expectations.',
     approach:
-      'Combined rigid overhead multi-axis gantry mechanics with synchronized external axes and thorough offline kinematic simulation to eliminate manual weld bottlenecks and guarantee repeatable heavy-plate weld quality.',
+      'Designed a stiff overhead multi-axis gantry integrated with synchronized external axes and verified reach, weld posture, and clearances in offline simulation ahead of build.',
     references: [
       {
-        label: 'Intecro Heavy Industrial & Gantry Hub',
+        label: 'Intecro Gantry & Heavy Industry Catalogs',
         url: 'https://www.intecro.com.tr/marka/kataloglar/',
-        note: 'Comparable heavy gantry architectures (client details withheld under NDA)',
       },
     ],
   },
   {
     id: 'metalg-robital',
-    code: 'SYS-06',
-    title: 'Indigenous 6-Axis Robot Arm (MetalG R2020) & Robital Peripherals',
-    shortTitle: '6-Axis Robot Arm & Robital Positioners',
+    code: '06',
+    title: '6-Axis Robot Arm Prototype (MetalG R2020) & Robital Positioners',
+    shortTitle: '6-Axis Robot Arm & Robital Peripherals',
     category: 'R&D',
-    badge: 'R&D PRODUCT • PUBLIC REF',
-    badgeTone: 'public',
-    clientLabel: 'Intecro R&D / MetalG Robotics / Robital',
-    keySpec: '6-AXIS // ±0.05 MM',
+    statusTag: 'Public Reference',
+    clientLabel: 'Intecro R&D · MetalG · Robital',
+    keySpec: '6-Axis · 10 kg · ±0.05 mm',
     summary:
-      'Hands-on mechanical design of Intecro’s TÜBİTAK-backed indigenous 6-axis industrial manipulator prototype and continuous DFM engineering of standardized Robital positioners.',
+      'Mechanical design work on Intecro’s domestic 6-axis industrial robot arm prototype and ongoing design improvements across Robital positioners and peripherals.',
     schematic: 'metalg-robital',
     lifecycleTags: ['Design', 'DFM', 'Assembly'],
     specs: [
-      { label: 'Manipulator', value: 'MetalG R2020 (6-Axis, 10 kg Payload)' },
-      { label: 'Repeatability', value: '±0.05 mm (~150 kg Structure)' },
-      { label: 'Peripherals', value: 'Robital Rotary & Drop-Center Positioners' },
-      { label: 'Focus', value: 'Kinematics, Gearbox Integration & DFM' },
+      { label: 'Robot Arm', value: 'MetalG R2020 (6-axis, 10 kg payload)' },
+      { label: 'Repeatability', value: '±0.05 mm (~150 kg structure)' },
+      { label: 'Peripherals', value: 'Robital rotary & multi-axis positioners' },
+      { label: 'Work', value: 'Mechanical design, gearbox fit & DFM' },
     ],
-    leadershipAndHandsOn:
-      'Contributed directly to mechanical CAD design, structural iteration, and prototyping of Intecro’s indigenous 6-axis industrial robot arm (MetalG R2020) while leading ongoing design and manufacturability improvements across the Robital line of positioners, sliders, and external axes.',
+    myRole:
+      'Worked directly on mechanical design, prototyping, and DFM iterations for the TÜBİTAK-supported 6-axis industrial robot prototype, and regularly designed and refined Robital rotary positioners, sliders, and external axes.',
     challenge:
-      'Productizing an industrial robot arm and heavy-payload external axes from scratch demands balancing casting/machining stiffness, backlash-free gearbox integration, payload-to-weight ratios, serviceability, and repeatable batch manufacturing cost.',
+      'Turning a custom mechanism into a repeatable product means balancing structural stiffness, backlash-free gearbox integration, serviceability, and machining cost.',
     approach:
-      'Executed detailed SolidWorks/NX mechanical design, kinematic and structural validation, and iterative DFM refinements with fabrication partners to turn bespoke project hardware into repeatable commercial product lines.',
+      'Iterated on castings, machined housings, bearing arrangements, and kinematics in SolidWorks/NX with machine shops so parts could be built reliably in batches rather than as one-offs.',
     references: [
       {
-        label: 'Robital Rotary Positioners (Official)',
+        label: 'Robital Rotary Positioners',
         url: 'https://robital.com/rp-series-rotary-positioners/',
-        note: 'Standardized rotary & multi-axis robotic positioner series',
       },
       {
-        label: 'Intecro Digital Catalogs (MetalG R2020 & Robital)',
+        label: 'MetalG R2020 & Robital Catalogs',
         url: 'https://www.intecro.com.tr/marka/kataloglar/',
-        note: 'Official product catalogs for MetalG R2020 and Robital',
       },
     ],
   },
