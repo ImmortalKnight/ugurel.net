@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -17,7 +17,7 @@ import {
   type ProjectCategory,
 } from './data/projects';
 import { EXPERIENCE_ROLES, TECHNICAL_STACK } from './data/experience';
-import { HeroViewport } from './components/HeroViewport';
+import { HeroRobotBg } from './components/HeroRobotBg';
 import { ProjectSchematic } from './components/Schematics';
 import { ProjectModal } from './components/ProjectModal';
 import { LabSection } from './components/LabSection';
@@ -46,6 +46,7 @@ export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const heroCanvasRef = useRef<HTMLDivElement | null>(null);
 
   const filteredProjects =
     selectedCategory === 'All'
@@ -130,19 +131,25 @@ export default function App() {
         {/* HERO SECTION */}
         <section className="cad-grid relative overflow-hidden">
           <div
-            className="pointer-events-none absolute -top-40 left-1/3 h-96 w-96 rounded-full bg-[#FF5722]/[0.07] blur-[140px]"
-            aria-hidden="true"
-          />
+            ref={heroCanvasRef}
+            className="relative min-h-[540px] sm:min-h-[600px]"
+          >
+            {/* Interactive Mouse-Tracking IK Robot Arm in Hero Background */}
+            <HeroRobotBg containerRef={heroCanvasRef} />
 
-          <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-20 sm:px-10 sm:pt-28 sm:pb-24">
-            <div className="grid items-center gap-14 lg:grid-cols-12">
-              {/* Left Narrative */}
-              <div className="lg:col-span-7">
+            {/* Subtle soft readability vignette behind left text */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-[#080A0F]/85 via-[#080A0F]/45 to-transparent lg:w-3/5"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 mx-auto max-w-6xl px-6 pt-24 pb-28 sm:px-10 sm:pt-32 sm:pb-36">
+              <div className="max-w-2xl">
                 <p className="font-mono text-xs tracking-wider text-[#FF6E40]">
                   {PROFILE.roleTitle}
                 </p>
 
-                <h1 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                <h1 className="mt-4 text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
                   {PROFILE.name}
                 </h1>
 
@@ -150,7 +157,7 @@ export default function App() {
                   {PROFILE.subheadline}
                 </p>
 
-                <div className="mt-9 flex flex-wrap items-center gap-4">
+                <div className="mt-10 flex flex-wrap items-center gap-4">
                   <a
                     href="#projects"
                     className="inline-flex items-center gap-2 rounded-full bg-[#FF5722] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#FF6E40]"
@@ -162,7 +169,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setCvOpen(true)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#263044] px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-slate-400 hover:text-white"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#263044] bg-[#080A0F]/70 px-5 py-3 text-sm font-medium text-slate-200 backdrop-blur-sm transition hover:border-slate-400 hover:text-white"
                   >
                     CV / Resume
                   </button>
@@ -177,11 +184,6 @@ export default function App() {
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
-              </div>
-
-              {/* Right Kinematic Cell Viewport */}
-              <div className="lg:col-span-5">
-                <HeroViewport />
               </div>
             </div>
           </div>
