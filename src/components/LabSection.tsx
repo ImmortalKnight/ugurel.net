@@ -30,12 +30,12 @@ export const LabSection: React.FC = () => {
 
   return (
     <section id="lab" className="relative overflow-hidden border-t border-[#171D2A] bg-[#0A0D13] py-24 sm:py-32">
-      {/* Full-frame dimmed personal backdrop anchored to top of Lab; fades smoothly only at the bottom */}
+      {/* Full-width dimmed personal backdrop; height-capped so it always fades out around the Show more line */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 select-none"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 max-h-[980px] overflow-hidden select-none"
         style={{
-          maskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, black 0%, black 42%, transparent 98%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 42%, transparent 98%)',
         }}
         aria-hidden="true"
       >

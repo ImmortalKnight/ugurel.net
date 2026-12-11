@@ -263,12 +263,12 @@ export default function App() {
 
         {/* 02 / SELECTED WORK (Spacious 2-Column Grid) */}
         <section id="projects" className="relative overflow-hidden border-t border-[#171D2A] bg-[#080A0F] py-24 sm:py-32">
-          {/* Full-frame dimmed industrial robotic laser-welding backdrop; fades smoothly on sides and bottom */}
+          {/* Full-width dimmed industrial robotic laser-welding backdrop; height-capped so it always fades out around the Show more line */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 z-0 select-none"
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 max-h-[1080px] overflow-hidden select-none"
             style={{
-              maskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
+              maskImage: 'linear-gradient(to bottom, black 0%, black 42%, transparent 98%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 42%, transparent 98%)',
             }}
             aria-hidden="true"
           >
