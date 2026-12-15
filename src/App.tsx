@@ -50,18 +50,88 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const heroCanvasRef = useRef<HTMLDivElement | null>(null);
+  const projectsSectionRef = useRef<HTMLElement | null>(null);
+  const projectsFeaturedEndRef = useRef<HTMLDivElement | null>(null);
 
-  const categoryProjects =
+  const featuredProjects = FLAGSHIP_PROJECTS.filter((p) => p.featured);
+  const extraProjects = FLAGSHIP_PROJECTS.filter((p) => !p.featured);
+  const filteredCategoryProjects =
     selectedCategory === 'All'
-      ? FLAGSHIP_PROJECTS
+      ? featuredProjects
       : FLAGSHIP_PROJECTS.filter((p) => p.category === selectedCategory);
 
-  const visibleProjects =
-    selectedCategory === 'All' && !showAllProjects
-      ? categoryProjects.filter((p) => p.featured)
-      : categoryProjects;
+  const handleToggleProjects = () => {
+    if (showAllProjects) {
+      setShowAllProjects(false);
+      // If user scrolled down into the expanded cards, smoothly glide back so the collapsed grid bottom + Show more button stay in view
+      const endEl = projectsFeaturedEndRef.current;
+      const sectionEl = projectsSectionRef.current;
+      if (endEl && sectionEl) {
+        const endRect = endEl.getBoundingClientRect();
+        const sectionTop = window.scrollY + sectionEl.getBoundingClientRect().top;
+        const headerOffset = 96;
+        if (endRect.bottom < window.innerHeight * 0.45) {
+          const desiredTop = Math.max(
+            sectionTop - headerOffset,
+            window.scrollY + endRect.bottom - window.innerHeight * 0.72
+          );
+          window.scrollTo({ top: desiredTop, behavior: 'smooth' });
+        }
+      }
+    } else {
+      setShowAllProjects(true);
+    }
+  };
 
-  const hiddenCount = FLAGSHIP_PROJECTS.length - FLAGSHIP_PROJECTS.filter((p) => p.featured).length;
+  const renderProjectCard = (project: FlagshipProject) => (
+    <article
+      key={project.id}
+      onClick={() => setActiveProject(project)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setActiveProject(project);
+        }
+      }}
+      tabIndex={0}
+      role="button"
+      aria-label={`View project details: ${project.title}`}
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#192030] bg-[#0D1119]/90 backdrop-blur-[2px] transition duration-300 hover:border-[#2E3B56] focus:outline-none focus:ring-2 focus:ring-[#FF5722]"
+    >
+      {/* Clean Blueprint Visual */}
+      <div className="cad-grid-fine relative border-b border-[#161C29] bg-[#090C12] px-6 py-5">
+        <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
+          <span>
+            {project.code} · {project.category}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-slate-400">
+            {project.youtubeEmbed && <Play className="h-3 w-3 text-[#FF6E40]" />}
+            {project.statusTag}
+          </span>
+        </div>
+        <ProjectSchematic id={project.schematic} className="h-44 w-full" />
+      </div>
+
+      {/* Clean Editorial Card Body */}
+      <div className="flex flex-1 flex-col p-6 sm:p-8">
+        <div className="font-mono text-xs text-slate-500">
+          {project.clientLabel} · {project.keySpec}
+        </div>
+        <h3 className="mt-2 text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-[#FF6E40]">
+          {project.shortTitle}
+        </h3>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{project.summary}</p>
+
+        <div className="mt-6 flex items-center justify-between border-t border-[#161C29] pt-4 font-mono text-xs">
+          <span className="text-slate-500">{project.lifecycleTags.join(' · ')}</span>
+          <span className="inline-flex items-center gap-1 font-medium text-slate-200 transition group-hover:text-[#FF6E40]">
+            Details
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </div>
+      </div>
+    </article>
+  );
 
   const handleCopyEmail = async () => {
     try {
@@ -262,7 +332,11 @@ export default function App() {
         </section>
 
         {/* 02 / SELECTED WORK (Spacious 2-Column Grid) */}
-        <section id="projects" className="relative overflow-hidden border-t border-[#171D2A] bg-[#080A0F] py-24 sm:py-32">
+        <section
+          id="projects"
+          ref={projectsSectionRef}
+          className="relative overflow-hidden border-t border-[#171D2A] bg-[#080A0F] py-24 sm:py-32"
+        >
           {/* Full-width dimmed industrial robotic laser-welding backdrop; height-capped so it always fades out around the Show more line */}
           <div
             className="pointer-events-none absolute inset-x-0 top-0 z-0 max-h-[1080px] overflow-hidden select-none"
@@ -320,79 +394,55 @@ export default function App() {
 
             {/* Spacious 2-Column Project Cards */}
             <div className="mt-14 grid gap-8 md:grid-cols-2">
-              {visibleProjects.map((project) => (
-                <article
-                  key={project.id}
-                  onClick={() => setActiveProject(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveProject(project);
-                    }
-                  }}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`View project details: ${project.title}`}
-                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#192030] bg-[#0D1119]/90 backdrop-blur-[2px] transition duration-300 hover:border-[#2E3B56] focus:outline-none focus:ring-2 focus:ring-[#FF5722]"
-                >
-                  {/* Clean Blueprint Visual */}
-                  <div className="cad-grid-fine relative border-b border-[#161C29] bg-[#090C12] px-6 py-5">
-                    <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
-                      <span>{project.code} · {project.category}</span>
-                      <span className="inline-flex items-center gap-1.5 text-slate-400">
-                        {project.youtubeEmbed && <Play className="h-3 w-3 text-[#FF6E40]" />}
-                        {project.statusTag}
-                      </span>
-                    </div>
-                    <ProjectSchematic id={project.schematic} className="h-44 w-full" />
-                  </div>
-
-                  {/* Clean Editorial Card Body */}
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <div className="font-mono text-xs text-slate-500">
-                      {project.clientLabel} · {project.keySpec}
-                    </div>
-                    <h3 className="mt-2 text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-[#FF6E40]">
-                      {project.shortTitle}
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
-                      {project.summary}
-                    </p>
-
-                    <div className="mt-6 flex items-center justify-between border-t border-[#161C29] pt-4 font-mono text-xs">
-                      <span className="text-slate-500">
-                        {project.lifecycleTags.join(' · ')}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-medium text-slate-200 transition group-hover:text-[#FF6E40]">
-                        Details
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              ))}
+              {filteredCategoryProjects.map(renderProjectCard)}
             </div>
 
-            {selectedCategory === 'All' && hiddenCount > 0 && (
-              <div className="mt-12 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllProjects((v) => !v)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#242E42] bg-[#0D1119] px-6 py-2.5 font-mono text-xs text-slate-300 transition hover:border-slate-400 hover:text-white"
+            {/* Anchor marking the bottom of the featured grid for smooth scroll-safe collapse */}
+            <div ref={projectsFeaturedEndRef} className="h-0" aria-hidden="true" />
+
+            {/* Soft-Expanding Extra Projects Drawer (only in "All" view) */}
+            {selectedCategory === 'All' && extraProjects.length > 0 && (
+              <>
+                <div
+                  aria-hidden={!showAllProjects}
+                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    showAllProjects
+                      ? 'grid-rows-[1fr] opacity-100'
+                      : 'pointer-events-none grid-rows-[0fr] opacity-0'
+                  }`}
                 >
-                  {showAllProjects ? (
-                    <>
-                      Show less
-                      <ChevronUp className="h-3.5 w-3.5" />
-                    </>
-                  ) : (
-                    <>
-                      Show more
-                      <ChevronDown className="h-3.5 w-3.5" />
-                    </>
-                  )}
-                </button>
-              </div>
+                  <div className="overflow-hidden">
+                    <div
+                      className={`grid gap-8 pt-8 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid-cols-2 ${
+                        showAllProjects ? 'translate-y-0' : '-translate-y-2'
+                      }`}
+                    >
+                      {extraProjects.map(renderProjectCard)}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-12 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={handleToggleProjects}
+                    aria-expanded={showAllProjects}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#242E42] bg-[#0D1119] px-6 py-2.5 font-mono text-xs text-slate-300 transition hover:border-slate-400 hover:text-white"
+                  >
+                    {showAllProjects ? (
+                      <>
+                        Show less
+                        <ChevronUp className="h-3.5 w-3.5" />
+                      </>
+                    ) : (
+                      <>
+                        Show more
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </>
             )}
           </div>
         </section>

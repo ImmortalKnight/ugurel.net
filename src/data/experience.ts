@@ -67,9 +67,9 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     period: 'Feb 2017 – Sep 2019',
     duration: '2 yrs 8 mos',
     summary:
-      'Managed schedules, budgets, resource planning, and technical delivery across concurrent robotic cell and turnkey line contracts.',
+      'Managed budgets, schedules, resource planning, and technical delivery across concurrent robotic cell and turnkey line contracts.',
     highlights: [
-      'Coordinated engineering, fabrication, and customer integration across defense and heavy industrial projects.',
+      'Oversaw budget allocation, resource scheduling, and customer integration across concurrent defense and heavy industrial projects to maintain profitability and strict delivery milestones.',
       'Kept shop-floor build schedules, supplier lead times, and field commissioning aligned with contract milestones.',
     ],
   },
@@ -83,7 +83,7 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     summary:
       'Ran custom robotic cell projects from kickoff through installation, acting as main technical contact between clients and engineering teams.',
     highlights: [
-      'Coordinated design, build, and on-site commissioning of custom industrial robotic systems.',
+      'Coordinated design, build, and on-site commissioning of custom industrial robotic systems on schedule and within budget.',
       'Spent time directly on customer floors troubleshooting mechanical and integration issues during FAT/SAT.',
     ],
   },
@@ -119,6 +119,7 @@ export const TECHNICAL_STACK = {
     'Cross-Discipline Engineering Leadership',
     'Mechanical & Tooling Design (DFM)',
     'Factory / Cell Layout & Simulation',
+    'Robot Programming & Automation',
     '6–12+ Axis Kinematics & Gantries',
     'Robot & Cobot System Integration',
     'Shop-Floor Assembly & On-Site Commissioning',
@@ -145,27 +146,35 @@ export const TECHNICAL_STACK = {
   foundations: [
     {
       role: 'R&D Engineering Intern',
-      org: 'TUSAŞ Engine Industries (TEI)',
-      period: '2012',
-      detail: 'Aerospace engine component stress analysis and structural testing.',
+      org: 'TUSAŞ Engine Industries Inc. (TEI)',
+      period: 'Jun – Jul 2012',
+      location: 'Eskişehir, Türkiye',
+      detail:
+        'Supported aerospace engine component R&D through stress analysis, structural testing, material data analysis, and experimental test setups.',
     },
     {
       role: 'Production Engineering Intern',
       org: 'FNSS Defense Systems',
-      period: '2011',
-      detail: 'Armored vehicle component design, tooling layouts, and assembly line studies.',
+      period: 'Aug – Sep 2011',
+      location: 'Ankara, Türkiye',
+      detail:
+        'Assisted armored vehicle production engineering teams with mechanical component design, tooling layouts, design reviews, and assembly line optimization.',
     },
     {
       role: 'President & Founding Member',
       org: 'Bilkent Society of Mechanical Engineering',
-      period: '2010 – 2013',
-      detail: 'Co-founded the ME student society; organized workshops and industry talks.',
+      period: 'Mar 2010 – May 2013',
+      location: 'Ankara, Türkiye',
+      detail:
+        'Co-founded and led the university’s ME student society; directed executive board operations, technical workshops, and industry networking events.',
     },
     {
-      role: 'Director of IT',
+      role: 'Director of Information Technologies',
       org: 'Model United Nations Turkey',
-      period: '2011 – 2014',
-      detail: 'Managed conference web infrastructure, servers, and IT operations.',
+      period: 'Sep 2011 – Sep 2014',
+      location: 'Ankara, Türkiye',
+      detail:
+        'Managed web infrastructure, server administration, organization-wide email accounts, and IT logistics for major multi-day national conferences.',
     },
   ],
 };

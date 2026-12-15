@@ -81,7 +81,17 @@ export const CVModal: React.FC<CVModalProps> = ({ open, onClose }) => {
                 </p>
               </div>
               <div className="space-y-0.5 text-xs text-slate-700 sm:text-right">
-                <div>{PROFILE.email}</div>
+                <div>
+                  {PROFILE.email} ·{' '}
+                  <a
+                    href="https://ugurel.net"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-800 underline"
+                  >
+                    ugurel.net
+                  </a>
+                </div>
                 <div>
                   <a
                     href={PROFILE.linkedin}
@@ -179,8 +189,8 @@ export const CVModal: React.FC<CVModalProps> = ({ open, onClose }) => {
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
                 <strong className="text-slate-900">Workshop / Hobbies:</strong> 3D Printing, Machining,
-                Local LLMs &amp; Agentic Workflows (Ollama / Open WebUI), Python Scripting, Home Automation,
-                Hobby Electronics, Linux/Docker &amp; MikroTik Networking.
+                Local LLMs &amp; Agentic Workflows, Python Scripting, Home Automation, Hobby Electronics,
+                PC Hardware, Small-Scale Networks, Cycling.
               </p>
             </div>
 
@@ -202,12 +212,31 @@ export const CVModal: React.FC<CVModalProps> = ({ open, onClose }) => {
                 <strong className="text-slate-900">Languages:</strong>{' '}
                 {TECHNICAL_STACK.languages.map((l) => `${l.language} (${l.level})`).join(' · ')}
               </p>
-              <p className="mt-1.5 text-[10.5px] text-slate-600">
-                <strong className="text-slate-800">Earlier:</strong> R&amp;D Intern (TEI), Production Intern
-                (FNSS Defense), Founding President (Bilkent Society of ME), Director of IT (MUN Turkey).
-              </p>
             </div>
           </div>
+
+          {/* Internships & Volunteer Leadership */}
+          <section className="mt-5">
+            <h2 className="border-b border-slate-300 pb-1 font-sans text-xs font-bold uppercase tracking-widest text-slate-900">
+              Internships &amp; Volunteer Leadership
+            </h2>
+            <div className="mt-2.5 space-y-2.5">
+              {TECHNICAL_STACK.foundations.map((item) => (
+                <div key={item.org} className="break-inside-avoid">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-bold text-slate-950">{item.role}</span>
+                      <span className="text-xs text-slate-700"> — {item.org}</span>
+                    </div>
+                    <div className="text-[11px] font-medium text-slate-600">
+                      {item.period} · {item.location}
+                    </div>
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-700">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
     </div>
